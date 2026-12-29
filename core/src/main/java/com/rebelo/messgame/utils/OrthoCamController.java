@@ -4,6 +4,8 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
+import com.rebelo.messgame.MessGame;
+import com.rebelo.messgame.ai.steering.Box2dSteeringEntity;
 import com.rebelo.messgame.map.MessMap;
 
 /**
@@ -20,6 +22,7 @@ public class OrthoCamController extends InputAdapter {
 
     private MessMap _messMap;
     private boolean _dragging;
+    private Box2dSteeringEntity _target;
 
     public OrthoCamController (MessMap map, OrthographicCamera camera)
     {
@@ -27,9 +30,37 @@ public class OrthoCamController extends InputAdapter {
         _messMap = map;
     }
 
+    public void setTarget(Box2dSteeringEntity target) {
+        _target = target;
+    }
+
+    public Box2dSteeringEntity getTarget() {
+        return _target;
+    }
+
+    public void clearTarget() {
+        _target = null;
+    }
+
+    public void update() {
+        if (_target != null) {
+            Vector2 pos = _target.getPosition();
+            camera.position.set(
+                pos.x * MessGame.PIXELS_PER_METER,
+                pos.y * MessGame.PIXELS_PER_METER,
+                camera.position.z
+            );
+            _clampCamera();
+            camera.update();
+        }
+    }
+
     @Override
     public boolean touchDragged (int x, int y, int pointer)
     {
+        if (_target != null) {
+            return false;
+        }
         camera.unproject(curr.set(x, y, 0));
         if (!(last.x == -1 && last.y == -1 && last.z == -1)) {
             camera.unproject(delta.set(last.x, last.y, 0));

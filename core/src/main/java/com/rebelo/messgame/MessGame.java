@@ -35,6 +35,7 @@ public class MessGame extends Game
     private BitmapFont _font;
     private SpriteBatch _batch;
     private OrthographicCamera _camera;
+    private Matrix4 _lightMatrix = new Matrix4();
     private NetworkManager _networkManager;
 
     private Box2DDebugRenderer _box2dRenderer;
@@ -97,8 +98,8 @@ public class MessGame extends Game
         _messMap.renderMap();
 
         // Update entities
-        Matrix4 cameraMatrix = _camera.combined.scale(PIXELS_PER_METER, PIXELS_PER_METER, PIXELS_PER_METER);
-        _messMap.updateAndRender(_camera, cameraMatrix);
+        _lightMatrix.set(_camera.combined).scale(PIXELS_PER_METER, PIXELS_PER_METER, 1f);
+        _messMap.updateAndRender(_camera, _lightMatrix);
 
         // TODO: Update particles
 
@@ -120,6 +121,9 @@ public class MessGame extends Game
 
         _camera.setToOrtho(false, WINDOW_WIDTH, WINDOW_HEIGHT);
         _batch.getProjectionMatrix().setToOrtho2D(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
+        if (_messMap != null) {
+            _messMap.resize(width, height);
+        }
 	}
 
 	@Override

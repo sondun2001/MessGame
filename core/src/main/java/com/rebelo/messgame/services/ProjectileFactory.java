@@ -36,6 +36,10 @@ public class ProjectileFactory {
         return projectile;
     }
 
+    public Array<Projectile> getProjectiles() {
+        return _projectiles;
+    }
+
     public void update(float delta) {
         // update all projectiles
         for (Projectile projectile : _projectiles) {

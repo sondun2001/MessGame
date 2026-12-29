@@ -1,235 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AirWorkflowSchedules">{}</component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9667ecd1-93f1-4fa8-8d73-8d66d974030e" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android/AndroidManifest.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/assets/ai/dog.tree" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/assets/ai/dynamicGuardSelectorExample.tree" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/assets/ai/human.tree" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/assets/ai/human_alpha.tree" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/assets/data/MessAssets.pack" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/assets/data/MessAssets.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/assets/data/libgdx.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/assets/ui/uiskin.atlas" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/assets/ui/uiskin.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/assets/ui/uiskin.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/android/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/ic_launcher-web.png" beforeDir="false" afterPath="$PROJECT_DIR$/android/ic_launcher-web.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/proguard-rules.pro" beforeDir="false" afterPath="$PROJECT_DIR$/android/proguard-rules.pro" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/project.properties" beforeDir="false" afterPath="$PROJECT_DIR$/android/project.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/res/drawable-anydpi-v26/ic_launcher.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android/res/drawable-anydpi-v26/ic_launcher.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/res/drawable-anydpi-v26/ic_launcher_foreground.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android/res/drawable-anydpi-v26/ic_launcher_foreground.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/res/drawable-hdpi/ic_launcher.png" beforeDir="false" afterPath="$PROJECT_DIR$/android/res/drawable-hdpi/ic_launcher.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/res/drawable-mdpi/ic_launcher.png" beforeDir="false" afterPath="$PROJECT_DIR$/android/res/drawable-mdpi/ic_launcher.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/res/drawable-xhdpi/ic_launcher.png" beforeDir="false" afterPath="$PROJECT_DIR$/android/res/drawable-xhdpi/ic_launcher.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/res/drawable-xxhdpi/ic_launcher.png" beforeDir="false" afterPath="$PROJECT_DIR$/android/res/drawable-xxhdpi/ic_launcher.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/res/drawable-xxxhdpi/ic_launcher.png" beforeDir="false" afterPath="$PROJECT_DIR$/android/res/drawable-xxxhdpi/ic_launcher.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/res/values/color.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android/res/values/color.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android/res/values/strings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/res/values/styles.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android/res/values/styles.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/src/com/rebelo/messgame/AndroidLauncher.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/core/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/MessGame.gwt.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/economy/goods/Good.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/MessGame.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/dog/BarkTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/dog/CareTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/dog/Dog.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/dog/MarkTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/dog/PlayTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/dog/RestTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/dog/WalkTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/BiologicalGuard.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/DefendSelfTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/HasNoAccessToFoodCondition.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/HasNoAccessToWaterCondition.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/HaveFunTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/IsHomelessCondition.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/IsHungryCondition.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/IsThirstyCondition.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/LookForFoodTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/ObserveTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/RestTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/RobTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/SeekSafetyTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/SeekShelterTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/SeekVehicleTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/SleepTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/StealTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/UseFoodTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/UseWaterTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/human/WanderTask.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/steering/Box2dFieldOfViewProximity.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/steering/Box2dLocation.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/steering/Box2dRadiusProximity.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/steering/Box2dRaycastCollisionDetector.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/steering/Box2dSquareAABBProximity.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/steering/Box2dSteeringEntity.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/steering/Box2dSteeringUtils.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/ai/steering/Box2dTargetInputProcessor.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/controllers/AIAgentController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/controllers/ButtonDownEvent.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/controllers/GamepadAgentController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/controllers/IAgentController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/controllers/IGamePadConsumer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/controllers/KeyboardAgentController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/controllers/NetworkedAgentController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/controllers/PS4Pad.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/controllers/XBox360Pad.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/entities/AISprite.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/entities/AnimalAgent.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/entities/BuildingComponent.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/entities/GameLight.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/entities/GameObject.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/entities/HumanAgent.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/entities/IAgent.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/entities/MovingAgent.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/entities/VehicleAgent.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/entities/states/AnimalState.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/entities/states/HumanState.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/map/INetworkedMap.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/map/MessMap.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/models/Agent.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/models/AgentRelationship.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/models/Map.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/models/PlayerSlot.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/models/RotationLocation.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/models/Zone.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/objects/projectiles/Projectile.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/objects/projectiles/SnowBall.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/objects/projectiles/equippables/Flashlight.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/objects/projectiles/equippables/IEquippable.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/objects/projectiles/equippables/Snowballs.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/services/BuildingFactory.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/services/ControllerManager.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/services/EventBus.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/services/GameManager.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/services/HumanAgentFactory.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/services/NetworkManager.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/services/ProjectileFactory.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/utils/FacePoint.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/utils/GamePadSteering.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/com/rebelo/messgame/utils/OrthoCamController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/agent/Agent.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/agent/firm/CFirm.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/agent/firm/ConsumerGoodFirm.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/agent/firm/EFirm.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/agent/firm/Firm.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/agent/firm/NFirm.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/agent/laborer/Laborer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/bank/Bank.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/economy/Economy.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/good/Capital.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/good/Enjoyment.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/good/Good.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/good/Labor.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/good/Necessity.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/io/printer/BankPrinter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/io/printer/CSVPrintWriter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/io/printer/ConsumerMktPricePrinter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/io/printer/ConsumerMktVolPrinter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/io/printer/FirmsPrinter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/io/printer/LaborersPrinter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/io/printer/Printer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/market/CapitalMarket.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/market/ConsumerGoodMarket.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/market/Demand.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/market/LaborMarket.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/market/Market.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/simulation/Simulation1.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/simulation/Simulation2.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/util/Averager.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/util/In.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/util/Out.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/eos/util/StdRandom.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/kirchner/jumper/LineSegment.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/SlickException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/ClasspathLocation.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/DefaultLogSystem.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/FileSystemLocation.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/Log.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/LogSystem.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/ResourceLoader.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/ResourceLocation.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/AStarHeuristic.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/AStarPathFinder.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/Mover.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/Path.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/PathFinder.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/PathFindingContext.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/TileBasedMap.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/heuristics/ClosestHeuristic.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/heuristics/ClosestSquaredHeuristic.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/heuristics/ManhattanHeuristic.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/navmesh/Link.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/navmesh/NavMesh.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/navmesh/NavMeshBuilder.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/navmesh/NavPath.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/pathfinding/navmesh/Space.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/xml/ObjectTreeParser.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/xml/SlickXMLException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/xml/XMLElement.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/xml/XMLElementList.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/src/org/newdawn/slick/util/xml/XMLParser.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/desktop/build.gradle" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/desktop/src/com/rebelo/messgame/desktop/DesktopLauncher.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradle.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gradle.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.jar" beforeDir="false" afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradlew" beforeDir="false" afterPath="$PROJECT_DIR$/gradlew" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradlew.bat" beforeDir="false" afterPath="$PROJECT_DIR$/gradlew.bat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/html/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/html/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/html/src/com/rebelo/messgame/GdxDefinition.gwt.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/html/src/com/rebelo/messgame/GdxDefinitionSuperdev.gwt.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/html/src/com/rebelo/messgame/client/HtmlLauncher.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/html/webapp/WEB-INF/web.xml" beforeDir="false" afterPath="$PROJECT_DIR$/html/webapp/WEB-INF/web.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/html/webapp/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/html/webapp/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/html/webapp/refresh.png" beforeDir="false" afterPath="$PROJECT_DIR$/html/webapp/refresh.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/html/webapp/soundmanager2-jsmin.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/html/webapp/soundmanager2-setup.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/html/webapp/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/html/webapp/styles.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/Info.plist.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ios/Info.plist.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/ios/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Default-1024w-1366h@2x~ipad.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Default-375w-667h@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Default-414w-736h@3x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Default-568h@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Default.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Default@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Default@2x~ipad.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Default~ipad.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/Contents.json" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/Contents.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/app-store-icon-1024@1x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/app-store-icon-1024@1x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-app-icon-76@1x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-app-icon-76@1x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-app-icon-76@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-app-icon-76@2x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-notifications-icon-20@1x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-notifications-icon-20@1x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-notifications-icon-20@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-notifications-icon-20@2x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-pro-app-icon-83.5@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-pro-app-icon-83.5@2x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-settings-icon-29@1x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-settings-icon-29@1x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-settings-icon-29@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-settings-icon-29@2x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-spotlight-icon-40@1x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-spotlight-icon-40@1x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-spotlight-icon-40@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/ipad-spotlight-icon-40@2x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-app-icon-60@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-app-icon-60@2x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-app-icon-60@3x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-app-icon-60@3x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-notification-icon-20@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-notification-icon-20@2x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-notification-icon-20@3x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-notification-icon-20@3x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-spotlight-icon-40@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-spotlight-icon-40@2x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-spotlight-icon-40@3x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-spotlight-icon-40@3x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-spotlight-settings-icon-29@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-spotlight-settings-icon-29@2x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-spotlight-settings-icon-29@3x.png" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/AppIcon.appiconset/iphone-spotlight-settings-icon-29@3x.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/data/Media.xcassets/Contents.json" beforeDir="false" afterPath="$PROJECT_DIR$/ios/data/Media.xcassets/Contents.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/robovm.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ios/robovm.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/robovm.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ios/robovm.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/src/com/rebelo/messgame/IOSLauncher.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -242,6 +20,21 @@
       <ProjectState />
     </projectState>
   </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <task path="$PROJECT_DIR$">
+          <activation />
+        </task>
+        <projects_view>
+          <tree_state>
+            <expand />
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
@@ -253,25 +46,32 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Lwjgl3Launcher.executor": "Run",
-    "Gradle.Build MessGame.executor": "Run",
-    "Gradle.Build MessGameUpdated.executor": "Run",
-    "Gradle.MessGameUpdated.executor": "Run",
-    "Gradle.MessGameUpdated:lwjgl3 [:lwjgl3:io.github.some_example_name.lwjgl3.Lwjgl3Launcher.main()].executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "external.system.has.shared.sources": "true",
-    "git-widget-placeholder": "integration",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "E:/Development/projects/MessGame",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Lwjgl3Launcher.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.Build MessGame.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Build MessGameUpdated.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.MessGameUpdated.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.MessGameUpdated:lwjgl3 [:lwjgl3:io.github.some_example_name.lwjgl3.Lwjgl3Launcher.main()].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;android.gradle.sync.needed&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;integration&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/sondu/Documents/MessGame&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="E:\Development\projects\MessGameUpdated\core\src\main\java" />
@@ -283,7 +83,7 @@
       <recent name="E:\Development\projects\MessGameUpdated\core\src\main" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Lwjgl3Launcher">
+  <component name="RunManager" selected="Gradle.C:/Users/sondu/Documents/MessGame [lwjgl3:run]">
     <configuration name="android" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
       <module name="MessGame.android" />
       <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
@@ -301,13 +101,13 @@
       <option name="MODE" value="default_activity" />
       <option name="RESTORE_ENABLED" value="false" />
       <option name="RESTORE_FILE" value="" />
+      <option name="RESTORE_FRESH_INSTALL_ONLY" value="false" />
       <option name="CLEAR_LOGCAT" value="false" />
       <option name="SHOW_LOGCAT_AUTOMATICALLY" value="false" />
       <option name="TARGET_SELECTION_MODE" value="DEVICE_AND_SNAPSHOT_COMBO_BOX" />
       <option name="DEBUGGER_TYPE" value="Java" />
       <Java>
         <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
-        <option name="DEBUG_SANDBOX_SDK" value="false" />
       </Java>
       <Profilers>
         <option name="ADVANCED_PROFILING_ENABLED" value="false" />
@@ -327,8 +127,6 @@
       </method>
     </configuration>
     <configuration name="Lwjgl3Launcher" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="ALTERNATIVE_JRE_PATH" value="1.8" />
-      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
       <option name="MAIN_CLASS_NAME" value="io.github.some_example_name.lwjgl3.Lwjgl3Launcher" />
       <module name="MessGame.lwjgl3.main" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/assets" />
@@ -341,6 +139,31 @@
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
+    </configuration>
+    <configuration name="C:/Users/sondu/Documents/MessGame [lwjgl3:run]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="lwjgl3:run" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
     </configuration>
     <configuration name="MessGame" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
@@ -358,30 +181,33 @@
       </ExternalSystemSettings>
       <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
       <DebugAllEnabled>false</DebugAllEnabled>
       <RunAsTest>false</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="JetRunConfigurationType">
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
-      <option name="filePath" />
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
     <list>
       <item itemvalue="Android App.android" />
       <item itemvalue="Application.Lwjgl3Launcher" />
+      <item itemvalue="Gradle.C:/Users/sondu/Documents/MessGame [lwjgl3:run]" />
       <item itemvalue="Gradle.MessGame" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.C:/Users/sondu/Documents/MessGame [lwjgl3:run]" />
         <item itemvalue="Application.Lwjgl3Launcher" />
         <item itemvalue="Gradle.MessGame" />
       </list>
     </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-c43a25bc677f-intellij.indexing.shared.core-IU-263.9005.84" />
+      </set>
+    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -393,5 +219,8 @@
       <updated>1744422539803</updated>
     </task>
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
 </project>

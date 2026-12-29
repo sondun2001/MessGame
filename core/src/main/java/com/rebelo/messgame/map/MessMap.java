@@ -25,10 +25,12 @@ import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.badlogic.gdx.utils.TimeUtils;
 import com.rebelo.messgame.MessGame;
+import com.rebelo.messgame.ai.steering.Box2dSteeringEntity;
 import com.rebelo.messgame.controllers.AIAgentController;
 import com.rebelo.messgame.controllers.ButtonDownEvent;
 import com.rebelo.messgame.controllers.GamepadAgentController;
 import com.rebelo.messgame.controllers.IGamePadConsumer;
+import com.rebelo.messgame.controllers.KeyboardAgentController;
 import com.rebelo.messgame.entities.*;
 import com.rebelo.messgame.models.Agent;
 import com.rebelo.messgame.services.*;
@@ -51,7 +53,7 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
     public static final int LAYER_BUILDING = 1;
     public static final int LAYER_TALL = 2;
 
-    private static final int MAX_LOCAL_SLOTS = 2;
+    private static final int MAX_LOCAL_SLOTS = 3;
 
     private static final float MIN_LIGHT = 0.2f;
     private static final float MAX_LIGHT = 0.5f;
@@ -252,7 +254,21 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         agent.setController(new GamepadAgentController(agent));
         _agents.add(agent);
 
+        agent = HumanAgentFactory.getInstance().createAgent(_buildingSprites.get(1), new Agent(), this, 90, 90);
+        agent.setController(new KeyboardAgentController(agent, _camera));
+        _agents.add(agent);
+
+        setCameraTarget(agent);
+
         EventBus.getInstance().register(this);
+    }
+
+    public void setCameraTarget(Box2dSteeringEntity target) {
+        _cameraController.setTarget(target);
+    }
+
+    public Box2dSteeringEntity getCameraTarget() {
+        return _cameraController.getTarget();
     }
 
     // todo: Subscribe to button down
@@ -331,6 +347,9 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
 
         _tileMapSpriteBatch.begin();
 
+        // Draw projectiles below agents and above the ground
+        ProjectileFactory.getInstance().draw(_tileMapSpriteBatch);
+
         // Iterate over all the players
         Iterator itr = _agents.iterator();
         while(itr.hasNext())
@@ -339,12 +358,11 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
             agent.draw(_tileMapSpriteBatch);
         }
 
-        ProjectileFactory.getInstance().draw(_tileMapSpriteBatch);
-
         _tileMapSpriteBatch.end();
     }
 
     public void renderMap() {
+        _cameraController.update();
         // Render date Map
         _renderer.setView(_camera);
         _renderer.render();
@@ -404,8 +422,18 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         // Keep track of day and time
         processDayAndTime();
 
-        rayHandler.setCombinedMatrix(camera);
+        float camWidthMeters = (camera.viewportWidth * camera.zoom) / MessGame.PIXELS_PER_METER;
+        float camHeightMeters = (camera.viewportHeight * camera.zoom) / MessGame.PIXELS_PER_METER;
+        float camXMeters = camera.position.x / MessGame.PIXELS_PER_METER;
+        float camYMeters = camera.position.y / MessGame.PIXELS_PER_METER;
+        rayHandler.setCombinedMatrix(cameraMatrix, camXMeters, camYMeters, camWidthMeters, camHeightMeters);
         rayHandler.updateAndRender();
+    }
+
+    public void resize(int width, int height) {
+        if (rayHandler != null && width > 0 && height > 0) {
+            rayHandler.useCustomViewport(0, 0, width, height);
+        }
     }
 
     // TODO: Add debug option to trigger DAY/NIGHT

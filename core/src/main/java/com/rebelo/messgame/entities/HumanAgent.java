@@ -62,10 +62,12 @@ public class HumanAgent extends Box2dSteeringEntity implements IAgent{
 
     private Wander<Vector2> _wander;
     private boolean _isTurboEnabled;
+    private Sprite _targetSprite;
 
     public HumanAgent(Sprite sprite, Body body, boolean independentFacing, int radiusInPixels, MessMap map) {
         super(sprite, body, independentFacing, radiusInPixels / MessGame.PIXELS_PER_METER);
         _map = map;
+        _targetSprite = map.getAtlas().createSprite("crosshair");
 
         // Equip snowball throwing by default!
         IEquippable defaultCarriable = new Snowballs(map.getAtlas().createSprite("light_on"), map);
@@ -90,6 +92,10 @@ public class HumanAgent extends Box2dSteeringEntity implements IAgent{
         .setWanderOrientation(3) //
         .setWanderRadius(1) //
         .setWanderRate(MathUtils.PI2 * 4);
+    }
+
+    public MessMap getMap() {
+        return _map;
     }
 
     public void setModel(Agent agent) {
@@ -119,18 +125,18 @@ public class HumanAgent extends Box2dSteeringEntity implements IAgent{
     public void draw(Batch batch) {
         super.draw(batch);
 
-        if (_targetLocation != null && !_targetLocation.isZero()) {
-            float w = sprite.getRegionWidth();
-            float h = sprite.getRegionHeight();
+        if (_targetLocation != null && !_targetLocation.isZero() && _targetSprite != null) {
+            float w = _targetSprite.getRegionWidth();
+            float h = _targetSprite.getRegionHeight();
             float ox = w / 2f;
             float oy = h / 2f;
 
             Vector2 mapPos = new Vector2(_targetLocation.x * MessGame.PIXELS_PER_METER - ox, _targetLocation.y * MessGame.PIXELS_PER_METER - oy);
             float rotation = body.getAngle() * MathUtils.radiansToDegrees;
 
-            sprite.setPosition(mapPos.x, mapPos.y);
-            sprite.setRotation(rotation);
-            sprite.draw(batch);
+            _targetSprite.setPosition(mapPos.x, mapPos.y);
+            _targetSprite.setRotation(rotation);
+            _targetSprite.draw(batch);
         }
     }
 

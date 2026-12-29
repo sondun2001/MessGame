@@ -105,6 +105,18 @@ public class Projectile implements Pool.Poolable {
         _body.setActive(false);
     }
 
+    public boolean isAlive() {
+        return _alive && _body.isActive();
+    }
+
+    public Vector2 getPosition() {
+        return _body.getPosition();
+    }
+
+    public Vector2 getLinearVelocity() {
+        return _body.getLinearVelocity();
+    }
+
     @Override
     public void reset() {
 

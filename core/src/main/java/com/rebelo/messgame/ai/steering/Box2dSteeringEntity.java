@@ -163,9 +163,6 @@ public class Box2dSteeringEntity implements Steerable<Vector2> {
 			// Apply steering acceleration
 			applySteering(steeringOutput, deltaTime);
 		}
-
-        // TODO: Should be map width / height
-        wrapAround(Gdx.graphics.getWidth() / MessGame.PIXELS_PER_METER, Gdx.graphics.getHeight() / MessGame.PIXELS_PER_METER);
 	}
 
 	protected void applySteering (SteeringAcceleration<Vector2> steering, float deltaTime) {
