@@ -9,6 +9,9 @@
 - **Desktop launcher**: `lwjgl3` (`io.github.some_example_name.lwjgl3.Lwjgl3Launcher`).
 - **Other Gradle modules**: `core`, `lwjgl3`, `android`, `html`, `ios`, `headless`.
 
+## Goals
+- **Agents**: Plan to make agents 3D modeled and animated (not prioritizing 2D agent sprite artwork for now; `support` is a temporary top-down placeholder token).
+
 ## Build & Run Commands (Windows PowerShell)
 - **Compile desktop**: `.\gradlew.bat lwjgl3:compileJava`
 - **Launch desktop**: `.\gradlew.bat lwjgl3:run`
@@ -85,21 +88,24 @@ On `MessGame.resize(width, height)`:
 - Clamps camera to map bounds when following or zooming. Free drag-panning is skipped while a target is assigned.
 
 ### 5. Map, World & Services (`map/`, `services/`)
-- `MessMap`: Owns the `TiledMap`, `OrthoCamController`, `RayHandler`, `World` contact listener, tile layers, `TextureAtlas`, `_gameObjects`, and `_agents`.
+- `TileType` (`map/TileType.java`): Enum for all ground terrains (`STREET`, `DIRT`, `GRASS`, `WALKWAY`, `SIDEWALK` ordered by transition priority 0→4), unfinished autotiled walls (`WALL_WOOD`, `WALL_CONCRETE`), and lights (`STREET_LIGHT`, `WALKWAY_LIGHT`).
+- `TileAutotiler` (`map/TileAutotiler.java`): Minimal-tile 4-bit cardinal autotiling (`N=1, E=2, S=4, W=8`) using 5–6 rotatable base shapes per family via libGDX `Cell.setRotation(...)`. Runs **only** on tile placement/removal (`3×3` neighborhood), boot load, and manual validation (`V`).
+- `WorldSaveData` (`map/WorldSaveData.java`): JSON save container serialized via libGDX `Json` to `saves/world_map.json` on exit (`MessGame.dispose()` → `MessMap.dispose()` → `saveWorld()`) and loaded on boot (`loadWorld()`). If no save file exists yet, `MessMap.seedStarterBlock()` seeds an atmospheric urban alley block near spawn.
+- `MessMap`: Owns the `TiledMap`, `OrthoCamController`, `RayHandler`, `World` contact listener, layered `TiledMapTileLayer`s (ground base, transparent street lane markings, sparse priority-ordered transparent terrain edge overlays for `DIRT`/`GRASS`/`WALKWAY`/`SIDEWALK`, building/light layer, tall object layer), `TextureAtlas`, `_gameObjects`, and `_agents`.
   - Default spawned agents (`MAX_LOCAL_SLOTS = 3`):
-    1. `(30, 30)` px — `AIAgentController`
-    2. `(60, 60)` px — `GamepadAgentController`
-    3. `(90, 90)` px — `KeyboardAgentController` (default camera target)
-  - Number keys switch `_mode`: `1` (`8`) place building, `2` (`9`) place light, `3` (`10`) pathfinding placeholder, other keys = `0`.
-  - Clicking an existing building/light cell destroys it.
+    1. `(240, 240)` px — `AIAgentController`
+    2. `(280, 260)` px — `GamepadAgentController`
+    3. `(320, 240)` px — `KeyboardAgentController` (default camera target)
+  - Build mode keys: `1` Wood Wall (unfinished), `2` Concrete Wall (unfinished), `3` Street Light (warm amber), `4` Walkway Light (cyan bollard), `5` Grass, `6` Dirt, `7` Walkway, `8` Sidewalk, `9` Street, `V` validate autotiling, `0`/`Esc` Play mode.
+  - Clicking an existing wall/light cell in a build mode destroys it and re-autotiles its `3×3` neighborhood.
 - `ControllerManager`: Listens for gamepad connections/disconnects and posts `ButtonDownEvent` (`JOIN`) to `EventBus`. `MessMap.buttonDown` assigns joining controllers to available `AIAgentController` slots.
-- `BuildingFactory`: Creates physical tile building components.
+- `BuildingFactory`: Creates physical tile building components with `TileType`-specific IDs and Box2D static bodies.
 - `NetworkManager` / `GameManager`: Early stubs.
 
 ## Assets
-- Texture atlas: `assets/data/MessAssets.pack` + `assets/data/MessAssets.png` (`256×128`, `RGBA8888`, `Nearest` filter).
-- Tiles are `32×32` px on a `34` px stride (`xy` offsets: `1, 35, 69, 103`).
-- Current regions include: `concrete`, `crosshair` (at `103, 1` — white `+` with dark outline), `grass`, `grass_water_2`, `grass_water_3`, `light_off`, `light_on`, `support`, `wall`, `wall_1_corner`, `water`.
+- Texture atlas: `assets/data/MessAssets.pack` + `assets/data/MessAssets.png` (`476×204`, `RGBA8888`, `Nearest` filter, `32×32` px tiles with 1px extruded padding on a `34` px stride).
+- Visual style: Rainy nighttime cyberpunk urban alley palette (dark indigo/slate shadows, wet mauve cobblestones, cyan/teal neon reflections, warm amber street glow).
+- 54 total tiles covering base ground (`grass`, `grass_var`, `dirt`, `dirt_var`, `walkway`, `sidewalk`, `street`), transparent rotatable edge overlays (`*_edge_1/2_adj/2_opp/3/4`), street lane markings/crosswalks (`street_lane_*`), unfinished wood & concrete walls (`wall_wood_*`, `wall_concrete_*`), street & walkway lights (`street_light_on/off`, `walkway_light_on/off`), plus shared/legacy regions (`crosshair`, `light_on`, `light_off`, `support`, `wall`).
 
 ## Known Quirks / Notes
 - Legacy `ai/*.tree` behavior-tree files and `ai/human/*` / `ai/dog/*` task classes still exist in the repo, though `AIAgentController` now drives the NPC directly with real-time steering/evasion.

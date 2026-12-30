@@ -1,0 +1,889 @@
+{
+tiles: [
+	{
+		x: 9
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 10
+		y: 10
+		type: STREET
+	}
+	{
+		x: 11
+		y: 11
+		type: STREET
+	}
+	{
+		x: 12
+		y: 12
+		type: SIDEWALK
+	}
+	{
+		x: 13
+		y: 13
+		type: WALKWAY
+	}
+	{
+		x: 4
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 6
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 7
+		y: 10
+		type: STREET
+	}
+	{
+		x: 11
+		y: 6
+		type: STREET
+	}
+	{
+		x: 10
+		y: 7
+		type: SIDEWALK
+	}
+	{
+		x: 16
+		y: 10
+		type: STREET
+	}
+	{
+		x: 17
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 19
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 10
+		y: 16
+		type: SIDEWALK
+	}
+	{
+		x: 11
+		y: 17
+		type: STREET
+	}
+	{
+		x: 12
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 14
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 15
+		y: 10
+		type: STREET
+	}
+	{
+		x: 11
+		y: 14
+		type: STREET
+	}
+	{
+		x: 10
+		y: 15
+		type: SIDEWALK
+	}
+	{
+		x: 8
+		y: 13
+		type: DIRT
+	}
+	{
+		x: 23
+		y: 5
+		type: DIRT
+	}
+	{
+		x: 20
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 18
+		y: 13
+		type: WALKWAY
+	}
+	{
+		x: 3
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 12
+		y: 6
+		type: SIDEWALK
+	}
+	{
+		x: 4
+		y: 14
+		type: DIRT
+	}
+	{
+		x: 5
+		y: 15
+		type: DIRT
+	}
+	{
+		x: 6
+		y: 12
+		type: DIRT
+	}
+	{
+		x: 7
+		y: 13
+		type: DIRT
+	}
+	{
+		x: 7
+		y: 16
+		type: DIRT
+	}
+	{
+		x: 8
+		y: 10
+		type: STREET
+	}
+	{
+		x: 9
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 11
+		y: 9
+		type: STREET
+	}
+	{
+		x: 10
+		y: 8
+		type: SIDEWALK
+	}
+	{
+		x: 12
+		y: 14
+		type: SIDEWALK
+	}
+	{
+		x: 14
+		y: 12
+		type: WALKWAY
+	}
+	{
+		x: 15
+		y: 13
+		type: WALKWAY
+	}
+	{
+		x: 4
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 5
+		y: 10
+		type: STREET
+	}
+	{
+		x: 6
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 11
+		y: 4
+		type: STREET
+	}
+	{
+		x: 10
+		y: 5
+		type: SIDEWALK
+	}
+	{
+		x: 12
+		y: 16
+		type: SIDEWALK
+	}
+	{
+		x: 16
+		y: 12
+		type: WALKWAY
+	}
+	{
+		x: 17
+		y: 13
+		type: WALKWAY
+	}
+	{
+		x: 12
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 13
+		y: 10
+		type: STREET
+	}
+	{
+		x: 14
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 11
+		y: 12
+		type: STREET
+	}
+	{
+		x: 10
+		y: 13
+		type: SIDEWALK
+	}
+	{
+		x: 8
+		y: 15
+		type: DIRT
+	}
+	{
+		x: 4
+		y: 16
+		type: DIRT
+	}
+	{
+		x: 5
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 6
+		y: 10
+		type: STREET
+	}
+	{
+		x: 7
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 10
+		y: 6
+		type: SIDEWALK
+	}
+	{
+		x: 11
+		y: 7
+		type: STREET
+	}
+	{
+		x: 16
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 18
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 19
+		y: 10
+		type: STREET
+	}
+	{
+		x: 11
+		y: 18
+		type: STREET
+	}
+	{
+		x: 13
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 14
+		y: 10
+		type: STREET
+	}
+	{
+		x: 15
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 12
+		y: 8
+		type: SIDEWALK
+	}
+	{
+		x: 10
+		y: 14
+		type: SIDEWALK
+	}
+	{
+		x: 11
+		y: 15
+		type: STREET
+	}
+	{
+		x: 8
+		y: 12
+		type: DIRT
+	}
+	{
+		x: 23
+		y: 6
+		type: DIRT
+	}
+	{
+		x: 20
+		y: 10
+		type: STREET
+	}
+	{
+		x: 12
+		y: 18
+		type: SIDEWALK
+	}
+	{
+		x: 18
+		y: 12
+		type: WALKWAY
+	}
+	{
+		x: 2
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 3
+		y: 10
+		type: STREET
+	}
+	{
+		x: 12
+		y: 5
+		type: SIDEWALK
+	}
+	{
+		x: 4
+		y: 13
+		type: DIRT
+	}
+	{
+		x: 5
+		y: 12
+		type: DIRT
+	}
+	{
+		x: 6
+		y: 15
+		type: DIRT
+	}
+	{
+		x: 7
+		y: 14
+		type: DIRT
+	}
+	{
+		x: 6
+		y: 16
+		type: DIRT
+	}
+	{
+		x: 8
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 10
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 11
+		y: 10
+		type: STREET
+	}
+	{
+		x: 12
+		y: 13
+		type: SIDEWALK
+	}
+	{
+		x: 13
+		y: 12
+		type: WALKWAY
+	}
+	{
+		x: 4
+		y: 10
+		type: STREET
+	}
+	{
+		x: 5
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 7
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 10
+		y: 4
+		type: SIDEWALK
+	}
+	{
+		x: 11
+		y: 5
+		type: STREET
+	}
+	{
+		x: 16
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 17
+		y: 10
+		type: STREET
+	}
+	{
+		x: 18
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 11
+		y: 16
+		type: STREET
+	}
+	{
+		x: 10
+		y: 17
+		type: SIDEWALK
+	}
+	{
+		x: 12
+		y: 10
+		type: STREET
+	}
+	{
+		x: 13
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 15
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 10
+		y: 12
+		type: SIDEWALK
+	}
+	{
+		x: 11
+		y: 13
+		type: STREET
+	}
+	{
+		x: 8
+		y: 14
+		type: DIRT
+	}
+	{
+		x: 21
+		y: 6
+		type: DIRT
+	}
+	{
+		x: 22
+		y: 5
+		type: DIRT
+	}
+	{
+		x: 2
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 12
+		y: 7
+		type: SIDEWALK
+	}
+	{
+		x: 4
+		y: 15
+		type: DIRT
+	}
+	{
+		x: 5
+		y: 14
+		type: DIRT
+	}
+	{
+		x: 6
+		y: 13
+		type: DIRT
+	}
+	{
+		x: 7
+		y: 12
+		type: DIRT
+	}
+	{
+		x: 17
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 18
+		y: 10
+		type: STREET
+	}
+	{
+		x: 19
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 10
+		y: 18
+		type: SIDEWALK
+	}
+	{
+		x: 8
+		y: 16
+		type: DIRT
+	}
+	{
+		x: 8
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 9
+		y: 10
+		type: STREET
+	}
+	{
+		x: 10
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 11
+		y: 8
+		type: STREET
+	}
+	{
+		x: 12
+		y: 15
+		type: SIDEWALK
+	}
+	{
+		x: 14
+		y: 13
+		type: WALKWAY
+	}
+	{
+		x: 15
+		y: 12
+		type: WALKWAY
+	}
+	{
+		x: 22
+		y: 6
+		type: DIRT
+	}
+	{
+		x: 20
+		y: 9
+		type: SIDEWALK
+	}
+	{
+		x: 12
+		y: 17
+		type: SIDEWALK
+	}
+	{
+		x: 16
+		y: 13
+		type: WALKWAY
+	}
+	{
+		x: 17
+		y: 12
+		type: WALKWAY
+	}
+	{
+		x: 2
+		y: 10
+		type: STREET
+	}
+	{
+		x: 3
+		y: 11
+		type: SIDEWALK
+	}
+	{
+		x: 12
+		y: 4
+		type: SIDEWALK
+	}
+	{
+		x: 4
+		y: 12
+		type: DIRT
+	}
+	{
+		x: 5
+		y: 13
+		type: DIRT
+	}
+	{
+		x: 6
+		y: 14
+		type: DIRT
+	}
+	{
+		x: 7
+		y: 15
+		type: DIRT
+	}
+	{
+		x: 5
+		y: 16
+		type: DIRT
+	}
+	{
+		x: 15
+		y: 15
+		type: WALL_CONCRETE
+	}
+	{
+		x: 14
+		y: 14
+		type: WALL_CONCRETE
+	}
+	{
+		x: 26
+		y: 26
+		type: WALL_WOOD
+	}
+	{
+		x: 12
+		y: 9
+		type: STREET_LIGHT
+	}
+	{
+		x: 10
+		y: 15
+		type: STREET_LIGHT
+	}
+	{
+		x: 31
+		y: 13
+		type: STREET_LIGHT
+	}
+	{
+		x: 13
+		y: 8
+		type: WALL_WOOD
+	}
+	{
+		x: 31
+		y: 26
+		type: WALKWAY_LIGHT
+	}
+	{
+		x: 16
+		y: 15
+		type: WALL_CONCRETE
+	}
+	{
+		x: 5
+		y: 15
+		type: WALL_WOOD
+	}
+	{
+		x: 4
+		y: 14
+		type: WALL_WOOD
+	}
+	{
+		x: 18
+		y: 24
+		type: WALL_WOOD
+	}
+	{
+		x: 45
+		y: 10
+		type: WALKWAY_LIGHT
+	}
+	{
+		x: 14
+		y: 12
+		type: WALKWAY_LIGHT
+	}
+	{
+		x: 16
+		y: 2
+		type: WALKWAY_LIGHT
+	}
+	{
+		x: 18
+		y: 14
+		type: WALL_CONCRETE
+	}
+	{
+		x: 17
+		y: 13
+		type: WALKWAY_LIGHT
+	}
+	{
+		x: 32
+		y: 30
+		type: WALKWAY_LIGHT
+	}
+	{
+		x: 25
+		y: 13
+		type: WALL_CONCRETE
+	}
+	{
+		x: 14
+		y: 2
+		type: WALKWAY_LIGHT
+	}
+	{
+		x: 17
+		y: 15
+		type: WALL_CONCRETE
+	}
+	{
+		x: 6
+		y: 15
+		type: WALL_WOOD
+	}
+	{
+		x: 4
+		y: 13
+		type: WALL_WOOD
+	}
+	{
+		x: 7
+		y: 14
+		type: WALL_WOOD
+	}
+	{
+		x: 24
+		y: 14
+		type: WALL_WOOD
+	}
+	{
+		x: 14
+		y: 15
+		type: WALL_CONCRETE
+	}
+	{
+		x: 22
+		y: 31
+		type: WALL_WOOD
+	}
+	{
+		x: 38
+		y: 13
+		type: WALKWAY_LIGHT
+	}
+	{
+		x: 18
+		y: 4
+		type: WALKWAY_LIGHT
+	}
+	{
+		x: 28
+		y: 7
+		type: STREET_LIGHT
+	}
+	{
+		x: 51
+		y: 14
+		type: WALKWAY_LIGHT
+	}
+	{
+		x: 14
+		y: 8
+		type: WALL_WOOD
+	}
+	{
+		x: 30
+		y: 13
+		type: WALL_CONCRETE
+	}
+	{
+		x: 29
+		y: 14
+		type: WALL_WOOD
+	}
+	{
+		x: 44
+		y: 12
+		type: WALKWAY_LIGHT
+	}
+	{
+		x: 4
+		y: 15
+		type: WALL_WOOD
+	}
+	{
+		x: 8
+		y: 11
+		type: STREET_LIGHT
+	}
+	{
+		x: 7
+		y: 4
+		type: WALKWAY_LIGHT
+	}
+	{
+		x: 29
+		y: 13
+		type: WALL_CONCRETE
+	}
+	{
+		x: 31
+		y: 15
+		type: STREET_LIGHT
+	}
+	{
+		x: 19
+		y: 14
+		type: STREET_LIGHT
+	}
+	{
+		x: 7
+		y: 15
+		type: WALL_WOOD
+	}
+]
+}

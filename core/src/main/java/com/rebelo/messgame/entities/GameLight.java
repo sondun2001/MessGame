@@ -28,14 +28,19 @@ public class GameLight extends GameObject {
 
     public void init(Cell cell, Sprite spriteOn, Sprite spriteOff, int type, RayHandler rayHandler)
     {
-        super.init(type, null, null, null);
+        init(cell, spriteOn, spriteOff, type, 2, rayHandler);
+    }
+
+    public void init(Cell cell, Sprite spriteOn, Sprite spriteOff, int type, int tileId, RayHandler rayHandler)
+    {
+        super.init(type, cell, null, null);
 
         _spriteOn = spriteOn;
         _spriteOff = spriteOff;
 
         _cell = cell;
         _tile = new StaticTiledMapTile(spriteOn);
-        _tile.setId(2);
+        _tile.setId(tileId);
         _cell.setTile(_tile);
 
         _isActive = true;
@@ -78,7 +83,7 @@ public class GameLight extends GameObject {
 
     private void updateState() {
         Sprite sprite = (_isActive) ? _spriteOn : _spriteOff;
-        _tile.getTextureRegion().setTexture(sprite.getTexture());
+        _tile.setTextureRegion(sprite);
         _light.setActive(_isActive);
     }
 

@@ -11,6 +11,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.rebelo.messgame.MessGame;
 import com.rebelo.messgame.entities.BuildingComponent;
 import com.rebelo.messgame.map.MessMap;
+import com.rebelo.messgame.map.TileType;
 
 /**
  * Created by sondu on 6/15/2016.
@@ -30,8 +31,12 @@ public class BuildingFactory {
     // TODO: Pool game objects
 
     public BuildingComponent createBuildingComponent(MessMap map, TiledMapTileLayer layer, Sprite sprite, int x, int y) {
+        return createBuildingComponent(map, layer, sprite, TileType.WALL_CONCRETE, x, y);
+    }
 
-        int type = 1;
+    public BuildingComponent createBuildingComponent(MessMap map, TiledMapTileLayer layer, Sprite sprite, TileType wallType, int x, int y) {
+
+        int type = wallType.id;
 
         StaticTiledMapTile tile = new StaticTiledMapTile(sprite);
         tile.setId(type);

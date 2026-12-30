@@ -80,6 +80,10 @@ public class MessGame extends Game
 
 	@Override
 	public void dispose() {
+        if (_messMap != null) {
+            _messMap.dispose();
+            _messMap = null;
+        }
         _batch.dispose();
 
         //_box2dRenderer.dispose();
@@ -108,7 +112,7 @@ public class MessGame extends Game
 
         // TODO: Optimize by caching off y loc
         _batch.begin();
-        _font.draw(_batch, "FPS: " + Gdx.graphics.getFramesPerSecond(), 20 * DENSITY, 30 * DENSITY);
+        _font.draw(_batch, "FPS: " + Gdx.graphics.getFramesPerSecond() + "  |  Mode: " + _messMap.getBuildModeName() + "  |  [1]Wood [2]Concrete [3]StLight [4]WkLight [5]Grass [6]Dirt [7]Walk [8]Sidewalk [9]Street [V]Validate [0]Play", 20 * DENSITY, 30 * DENSITY);
         _batch.end();
     }
 
