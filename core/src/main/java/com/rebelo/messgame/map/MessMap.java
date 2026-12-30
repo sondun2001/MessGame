@@ -16,7 +16,6 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer.Cell;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import com.badlogic.gdx.maps.tiled.tiles.StaticTiledMapTile;
 import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.math.collision.BoundingBox;
@@ -46,7 +45,6 @@ import java.util.Iterator;
 /**
  * Created by sondun2001 on 12/15/13.
  */
-// TODO: Pass in data from the server to generate original map
 public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsumer
 {
     public static final int LAYER_GROUND = 0;
@@ -54,18 +52,18 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
     public static final int LAYER_TALL = 2;
 
     private static final String SAVE_FILE_PATH = "saves/world_map.json";
+    private static final float EDGE_WALL_THICKNESS_PX = 6f;
 
     private static final int MAX_LOCAL_SLOTS = 3;
 
-    private static final float MIN_LIGHT = 0.2f;
-    private static final float MAX_LIGHT = 0.5f;
-    private static final float LIGHT_DELTA = 0.1f;
+    private static final float MIN_LIGHT = 0.22f;
+    private static final float MAX_LIGHT = 0.52f;
+    private static final float LIGHT_DELTA = 0.08f;
 
     private static final float PHYSICS_STEP = 1/60f;
     public static final int VELOCITYITERATIONS = 6;
     public static final int POSITIONITERATIONS = 3;
 
-    // TODO: Make this configurable from the server
     private static final float DAY_NIGHT_LENGTH = 50f;
 
     private TiledMap _map;
@@ -79,14 +77,24 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
 
     // Build Mode Variables
     private TileType _selectedBuildType = null;
+    private int _floorCycleIndex = 0;
+    private static final TileType[] FLOOR_TYPES = {
+        TileType.FLOOR_MONASTERY,
+        TileType.FLOOR_ZEN_SAND,
+        TileType.FLOOR_POLICE,
+        TileType.FLOOR_HOSPITAL,
+        TileType.FLOOR_PRISON,
+        TileType.FLOOR_KOI_WATER
+    };
 
     // Lights
-    private float _currentAmbientLight = 0.25f;
+    private float _currentAmbientLight = 0.24f;
     private float _currentElapsedTOD;
     private boolean _gettingDark;
 
     // Layers
     private TiledMapTileLayer _groundLayer;
+    private TiledMapTileLayer _roadEdgeLayer;
     private TiledMapTileLayer _streetLaneLayer;
     private ObjectMap<TileType, TiledMapTileLayer> _transitionLayers = new ObjectMap<TileType, TiledMapTileLayer>();
     private TiledMapTileLayer _buildingLayer;
@@ -98,12 +106,15 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
     // Sparse tracking of modified/placed tiles for fast save & validation
     private ObjectMap<Long, TileType> _placedGround = new ObjectMap<Long, TileType>();
     private ObjectMap<Long, TileType> _placedObjects = new ObjectMap<Long, TileType>();
+    private ObjectMap<Long, Integer> _wallMasks = new ObjectMap<Long, Integer>();
+
+    // Placeholder vehicles & role-specific agents
+    private Array<MapProp> _props = new Array<MapProp>();
 
     public TextureAtlas getAtlas() {
         return _atlas;
     }
 
-    // Sprites
     private TextureAtlas _atlas;
     private Sprite _agentPlaceholderSprite;
     private Sprite _streetLightOn;
@@ -138,7 +149,6 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
             public void beginContact(Contact contact) {
                 Fixture fixtureA = contact.getFixtureA();
                 Fixture fixtureB = contact.getFixtureB();
-
                 if (!fixtureA.isSensor() && !fixtureB.isSensor()) {
                     Gdx.app.log("beginContact", "between " + fixtureA.toString() + " and " + fixtureB.toString());
                 }
@@ -159,11 +169,10 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
 
         ControllerManager.getInstance().registerSubscriber(this);
 
-        // Load atlas & build autotiler
         _atlas = new TextureAtlas("data/MessAssets.pack");
         _autotiler = new TileAutotiler(_atlas);
 
-        _agentPlaceholderSprite = _atlas.createSprite("support");
+        _agentPlaceholderSprite = _atlas.createSprite("agent_civilian");
         _streetLightOn = _atlas.createSprite("street_light_on");
         _streetLightOff = _atlas.createSprite("street_light_off");
         _walkwayLightOn = _atlas.createSprite("walkway_light_on");
@@ -174,32 +183,24 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
 
         _gameObjects.ordered = false;
 
-        // Default map properties
         width = 512;
         height = 512;
         tileWidth = 32;
         tileHeight = 32;
 
-        // Camera Setup
         _camera = camera;
         _cameraController = new OrthoCamController(this, camera);
-
-        // For input
         _worldCoordinates = new Vector3();
-
-        // Our pathfinder
         _aStarPathFinder = new AStarPathFinder(this, 32, false);
 
         _renderer = new OrthogonalTiledMapRenderer(_map);
         _tileMapSpriteBatch = _renderer.getBatch();
 
-        // Input processing
         _multiplexer = new InputMultiplexer();
         _multiplexer.addProcessor(this);
         _multiplexer.addProcessor(_cameraController);
         Gdx.input.setInputProcessor(_multiplexer);
 
-        // PC Settings
         RayHandler.useDiffuseLight(true);
         rayHandler = new RayHandler(this.world);
         rayHandler.setCombinedMatrix(_camera);
@@ -221,40 +222,47 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         }
         layers.add(_groundLayer);
 
-        // Layer 1: Transparent street lane markings & crosswalks
+        // Layer 1: Wide road outer shoulder edges
+        _roadEdgeLayer = new TiledMapTileLayer(width, height, tileWidth, tileHeight);
+        layers.add(_roadEdgeLayer);
+
+        // Layer 2: Wide road dashed amber centerlines & crosswalks
         _streetLaneLayer = new TiledMapTileLayer(width, height, tileWidth, tileHeight);
         layers.add(_streetLaneLayer);
 
-        // Layers 2..5: Sparse transparent terrain edge transition layers (priority ordered)
+        // Layers 3..6: Sparse transparent terrain edge transition layers (priority ordered)
         for (TileType overlayType : TileType.OVERLAY_TERRAINS) {
             TiledMapTileLayer tLayer = new TiledMapTileLayer(width, height, tileWidth, tileHeight);
             _transitionLayers.put(overlayType, tLayer);
             layers.add(tLayer);
         }
 
-        // Buildings & lights (autotiled walls + dynamic light fixtures)
+        // Edge-aligned perimeter walls & dynamic light fixtures
         _buildingLayer = new TiledMapTileLayer(width, height, tileWidth, tileHeight);
         layers.add(_buildingLayer);
 
-        // Tall objects that display over buildings
+        // Tall objects above buildings
         _objectLayer = new TiledMapTileLayer(width, height, tileWidth, tileHeight);
         layers.add(_objectLayer);
 
-        // Load saved world tiles or seed an atmospheric starter block
+        // Load v2 save or procedurally generate the futuristic-dystopian Japanese city!
         if (!loadWorld()) {
-            seedStarterBlock();
+            CityGenerator.generate(this);
         }
         validateAutotiling();
 
-        HumanAgent agent = HumanAgentFactory.getInstance().createAgent(_agentPlaceholderSprite, new Agent(), this, 240, 240);
+        // Spawn agents right at the main wide avenue intersection!
+        float spawnX = 30 * tileWidth;
+        float spawnY = 22 * tileHeight;
+        HumanAgent agent = HumanAgentFactory.getInstance().createAgent(_atlas.createSprite("agent_police"), new Agent(), this, spawnX - 96, spawnY);
         agent.setController(new AIAgentController(agent));
         _agents.add(agent);
 
-        agent = HumanAgentFactory.getInstance().createAgent(_agentPlaceholderSprite, new Agent(), this, 280, 260);
+        agent = HumanAgentFactory.getInstance().createAgent(_atlas.createSprite("agent_monk"), new Agent(), this, spawnX + 96, spawnY + 48);
         agent.setController(new GamepadAgentController(agent));
         _agents.add(agent);
 
-        agent = HumanAgentFactory.getInstance().createAgent(_agentPlaceholderSprite, new Agent(), this, 320, 240);
+        agent = HumanAgentFactory.getInstance().createAgent(_agentPlaceholderSprite, new Agent(), this, spawnX, spawnY);
         agent.setController(new KeyboardAgentController(agent, _camera));
         _agents.add(agent);
 
@@ -275,58 +283,10 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         return x >= 0 && y >= 0 && x < width && y < height;
     }
 
-    /**
-     * Seeds a compact starter urban alley block near spawn so all tile types,
-     * transparent layered transitions, autotiled walls, lane markings, and
-     * neon lighting are immediately visible on first boot.
-     */
-    private void seedStarterBlock() {
-        // Horizontal wet street with a north-south intersection
-        for (int x = 2; x <= 20; x++) {
-            setGroundTileInternal(x, 10, TileType.STREET);
-            setGroundTileInternal(x, 11, TileType.SIDEWALK);
-            setGroundTileInternal(x, 9, TileType.SIDEWALK);
-        }
-        for (int y = 4; y <= 18; y++) {
-            setGroundTileInternal(11, y, TileType.STREET);
-            if (y != 10) {
-                setGroundTileInternal(10, y, TileType.SIDEWALK);
-                setGroundTileInternal(12, y, TileType.SIDEWALK);
-            }
-        }
-
-        // Cobblestone alley walkway branching east from sidewalk
-        for (int x = 13; x <= 18; x++) {
-            setGroundTileInternal(x, 12, TileType.WALKWAY);
-            setGroundTileInternal(x, 13, TileType.WALKWAY);
-        }
-
-        // Dirt construction lot around the unfinished walls
-        for (int x = 4; x <= 8; x++) {
-            for (int y = 12; y <= 16; y++) {
-                setGroundTileInternal(x, y, TileType.DIRT);
-            }
-        }
-
-        // Unfinished wood wall frame (L + corner)
-        for (int x = 4; x <= 7; x++) _createBuildingComponent(TileType.WALL_WOOD, x, 15, false);
-        _createBuildingComponent(TileType.WALL_WOOD, 4, 14, false);
-        _createBuildingComponent(TileType.WALL_WOOD, 4, 13, false);
-        _createBuildingComponent(TileType.WALL_WOOD, 7, 14, false);
-
-        // Unfinished concrete wall structure
-        for (int x = 14; x <= 18; x++) _createBuildingComponent(TileType.WALL_CONCRETE, x, 15, false);
-        _createBuildingComponent(TileType.WALL_CONCRETE, 14, 14, false);
-        _createBuildingComponent(TileType.WALL_CONCRETE, 18, 14, false);
-
-        // Warm amber street lights along the street
-        _createLight(TileType.STREET_LIGHT, 8, 11, false);
-        _createLight(TileType.STREET_LIGHT, 12, 9, false);
-        _createLight(TileType.STREET_LIGHT, 10, 15, false);
-
-        // Cyan neon walkway bollard lights along the cobblestone alley
-        _createLight(TileType.WALKWAY_LIGHT, 14, 12, false);
-        _createLight(TileType.WALKWAY_LIGHT, 17, 13, false);
+    public void addProp(String regionName, float tileX, float tileY, float rotationDeg) {
+        Sprite s = _atlas.createSprite(regionName);
+        if (s == null) return;
+        _props.add(new MapProp(regionName, s, tileX * tileWidth, tileY * tileHeight, rotationDeg));
     }
 
     public void setCameraTarget(Box2dSteeringEntity target) {
@@ -396,20 +356,23 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
     public void saveWorld() {
         try {
             WorldSaveData data = new WorldSaveData();
+            data.version = WorldSaveData.CURRENT_VERSION;
             for (ObjectMap.Entry<Long, TileType> entry : _placedGround.entries()) {
                 int x = (int) (entry.key >> 32);
                 int y = (int) (entry.key & 0xffffffffL);
-                data.tiles.add(new WorldSaveData.SavedTile(x, y, entry.value.name()));
+                data.tiles.add(new WorldSaveData.SavedTile(x, y, entry.value.name(), 0));
             }
             for (ObjectMap.Entry<Long, TileType> entry : _placedObjects.entries()) {
                 int x = (int) (entry.key >> 32);
                 int y = (int) (entry.key & 0xffffffffL);
-                data.tiles.add(new WorldSaveData.SavedTile(x, y, entry.value.name()));
+                int mask = _wallMasks.get(entry.key, 0);
+                data.tiles.add(new WorldSaveData.SavedTile(x, y, entry.value.name(), mask));
             }
 
             FileHandle file = Gdx.files.local(SAVE_FILE_PATH);
             file.parent().mkdirs();
             Json json = new Json();
+            json.setUsePrototypes(false);
             file.writeString(json.prettyPrint(data), false);
             Gdx.app.log("MessMap", "Saved " + data.tiles.size + " tiles to " + file.path());
         } catch (Exception e) {
@@ -425,7 +388,8 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
             }
             Json json = new Json();
             WorldSaveData data = json.fromJson(WorldSaveData.class, file);
-            if (data == null || data.tiles == null || data.tiles.size == 0) {
+            if (data == null || data.version < WorldSaveData.CURRENT_VERSION || data.tiles == null || data.tiles.size == 0) {
+                Gdx.app.log("MessMap", "Ignoring older save format; generating new wide-road city.");
                 return false;
             }
 
@@ -435,20 +399,40 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
                 if (type == null || !inBounds(saved.x, saved.y)) continue;
 
                 if (type.isGround()) {
-                    setGroundTileInternal(saved.x, saved.y, type);
+                    setGroundTileRaw(saved.x, saved.y, type);
                     loaded++;
                 } else if (type.isWall()) {
-                    if (_createBuildingComponent(type, saved.x, saved.y, false)) loaded++;
+                    int mask = (saved.mask != 0) ? saved.mask : (TileAutotiler.MASK_N | TileAutotiler.MASK_E | TileAutotiler.MASK_S | TileAutotiler.MASK_W);
+                    setEdgeWallInternal(saved.x, saved.y, type, mask);
+                    loaded++;
                 } else if (type.isLight()) {
-                    if (_createLight(type, saved.x, saved.y, false)) loaded++;
+                    if (placeLightInternal(type, saved.x, saved.y, false)) loaded++;
                 }
             }
+            // Also populate the city placeholder vehicles/agents for ambience
+            spawnAmbientCityProps();
             Gdx.app.log("MessMap", "Loaded " + loaded + " tiles from " + file.path());
             return loaded > 0;
         } catch (Exception e) {
             Gdx.app.error("MessMap", "Failed to load world tiles", e);
             return false;
         }
+    }
+
+    private void spawnAmbientCityProps() {
+        if (_props.size > 0) return;
+        addProp("veh_police", 15, 20.5f, 90f);
+        addProp("veh_motorcycle", 21, 20.5f, 90f);
+        addProp("veh_sedan", 12, 22.5f, 270f);
+        addProp("veh_ambulance", 42, 20.5f, 90f);
+        addProp("veh_sedan", 38, 22.5f, 270f);
+        addProp("veh_truck", 51.5f, 31f, 0f);
+        addProp("agent_monk", 15, 36, 180f);
+        addProp("agent_monk", 41, 36, 180f);
+        addProp("agent_police", 16, 13, 0f);
+        addProp("agent_medic", 43, 13, 0f);
+        addProp("agent_guard", 58, 32, 270f);
+        addProp("agent_inmate", 61, 41, 180f);
     }
 
     double currentTime;
@@ -463,6 +447,11 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
 
     void drawObjects() {
         _tileMapSpriteBatch.begin();
+
+        // Draw parked vehicle & role-based agent placeholders
+        for (int i = 0; i < _props.size; i++) {
+            _props.get(i).draw(_tileMapSpriteBatch);
+        }
 
         // Draw projectiles below agents and above the ground
         ProjectileFactory.getInstance().draw(_tileMapSpriteBatch);
@@ -512,7 +501,7 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
             }
 
             if (obj.type == GameObject.TYPE_LIGHT_POINT || obj.type == GameObject.TYPE_LIGHT_CONE) {
-                obj.setActive(_currentAmbientLight < 0.35f);
+                obj.setActive(_currentAmbientLight < 0.36f);
             }
         }
 
@@ -566,7 +555,7 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
     }
 
     // -----------------------------------------------------------------------
-    // Input Handling (Build Modes & Placement)
+    // Input Handling
     // -----------------------------------------------------------------------
     @Override
     public boolean touchUp(int screenX, int screenY, int pointer, int button)
@@ -580,6 +569,12 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         int tileY = (int) Math.floor(_worldCoordinates.y / tileHeight);
         if (!inBounds(tileX, tileY)) return false;
 
+        // Placing a floor tile automatically frames its outer edges with walls!
+        if (_selectedBuildType.isFloor()) {
+            placeFloorWithAutoWalls(tileX, tileY, _selectedBuildType);
+            return true;
+        }
+
         if (_selectedBuildType.isGround()) {
             setGroundTile(tileX, tileY, _selectedBuildType);
             return true;
@@ -589,7 +584,6 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         if (cell != null && cell.getTile() != null)
         {
             TileType existing = TileType.fromId(cell.getTile().getId());
-            Gdx.app.log("MessMap", "Removing cell type=" + existing + " at (" + tileX + "," + tileY + ")");
             if (existing != null && existing.isWall())
             {
                 _destroyBuildingComponent(tileX, tileY);
@@ -605,14 +599,31 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
 
         if (_selectedBuildType.isWall())
         {
-            return _createBuildingComponent(_selectedBuildType, tileX, tileY, true);
+            // Determine edge side clicked inside the tile (or wrap all edges if near center)
+            float localX = _worldCoordinates.x - tileX * tileWidth;
+            float localY = _worldCoordinates.y - tileY * tileHeight;
+            int mask = pickEdgeMaskFromClick(localX, localY);
+            setEdgeWallInternal(tileX, tileY, _selectedBuildType, mask);
+            return true;
         }
         else if (_selectedBuildType.isLight())
         {
-            return _createLight(_selectedBuildType, tileX, tileY, true);
+            return placeLightInternal(_selectedBuildType, tileX, tileY, true);
         }
 
         return false;
+    }
+
+    private int pickEdgeMaskFromClick(float lx, float ly) {
+        int mask = 0;
+        if (ly >= tileHeight - 10) mask |= TileAutotiler.MASK_N;
+        if (ly <= 10) mask |= TileAutotiler.MASK_S;
+        if (lx >= tileWidth - 10) mask |= TileAutotiler.MASK_E;
+        if (lx <= 10) mask |= TileAutotiler.MASK_W;
+        if (mask == 0) {
+            mask = TileAutotiler.MASK_N | TileAutotiler.MASK_E | TileAutotiler.MASK_S | TileAutotiler.MASK_W;
+        }
+        return mask;
     }
 
     @Override
@@ -621,13 +632,20 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         switch (keycode) {
             case Input.Keys.NUM_1: _selectedBuildType = TileType.WALL_WOOD; return true;
             case Input.Keys.NUM_2: _selectedBuildType = TileType.WALL_CONCRETE; return true;
-            case Input.Keys.NUM_3: _selectedBuildType = TileType.STREET_LIGHT; return true;
-            case Input.Keys.NUM_4: _selectedBuildType = TileType.WALKWAY_LIGHT; return true;
-            case Input.Keys.NUM_5: _selectedBuildType = TileType.GRASS; return true;
-            case Input.Keys.NUM_6: _selectedBuildType = TileType.DIRT; return true;
+            case Input.Keys.NUM_3: _selectedBuildType = TileType.WALL_PRISON; return true;
+            case Input.Keys.NUM_4: _selectedBuildType = TileType.WALL_SHOJI; return true;
+            case Input.Keys.NUM_5: _selectedBuildType = TileType.STREET_LIGHT; return true;
+            case Input.Keys.NUM_6: _selectedBuildType = TileType.WALKWAY_LIGHT; return true;
             case Input.Keys.NUM_7: _selectedBuildType = TileType.WALKWAY; return true;
             case Input.Keys.NUM_8: _selectedBuildType = TileType.SIDEWALK; return true;
             case Input.Keys.NUM_9: _selectedBuildType = TileType.STREET; return true;
+            case Input.Keys.F:
+                _selectedBuildType = FLOOR_TYPES[_floorCycleIndex % FLOOR_TYPES.length];
+                _floorCycleIndex++;
+                return true;
+            case Input.Keys.G:
+                regenerateCity();
+                return true;
             case Input.Keys.NUM_0:
             case Input.Keys.ESCAPE:
                 _selectedBuildType = null;
@@ -640,23 +658,94 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         }
     }
 
-    public TiledMap getMap()
-    {
-        return _map;
+    private void regenerateCity() {
+        // Clear existing placed objects/walls/props
+        for (GameObject obj : _gameObjects) obj.dispose();
+        _gameObjects.clear();
+        _gameObjectByCell.clear();
+        _activeCells.clear();
+        _placedGround.clear();
+        _placedObjects.clear();
+        _wallMasks.clear();
+        _props.clear();
+
+        for (int x = 0; x < 90; x++) {
+            for (int y = 0; y < 70; y++) {
+                Cell cell = _groundLayer.getCell(x, y);
+                if (cell != null) cell.setTile(_autotiler.getGroundBaseTile(TileType.GRASS, x, y));
+                _roadEdgeLayer.setCell(x, y, null);
+                _streetLaneLayer.setCell(x, y, null);
+                _buildingLayer.setCell(x, y, null);
+                for (TileType ov : TileType.OVERLAY_TERRAINS) {
+                    _transitionLayers.get(ov).setCell(x, y, null);
+                }
+            }
+        }
+        CityGenerator.generate(this);
+        validateAutotiling();
     }
+
+    public TiledMap getMap() { return _map; }
     public int getPixelWidth() { return width * tileWidth; }
     public int getPixelHeight() { return height * tileHeight; }
 
     // -----------------------------------------------------------------------
-    // Ground & Autotiling Operations (Event-Driven: Only on Update/Validate)
+    // Ground, Auto-Walling Floors, Wide Roads & Autotiling
     // -----------------------------------------------------------------------
-    public void setGroundTile(int x, int y, TileType type) {
-        if (!inBounds(x, y) || !type.isGround()) return;
-        setGroundTileInternal(x, y, type);
-        updateGroundNeighborhood(x, y);
+    public void placeFloorWithAutoWalls(int x, int y, TileType floorType) {
+        setGroundTile(x, y, floorType);
+        TileType wallType = defaultWallForFloor(floorType);
+        for (int dy = -1; dy <= 1; dy++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                int nx = x + dx;
+                int ny = y + dy;
+                if (!inBounds(nx, ny)) continue;
+                TileType t = TileType.fromId(TileAutotiler.getCellId(_groundLayer, nx, ny));
+                if (t == null || !t.isFloor()) continue;
+                int edgeMask = 0;
+                if (!isFloorAt(nx, ny + 1)) edgeMask |= TileAutotiler.MASK_N;
+                if (!isFloorAt(nx, ny - 1)) edgeMask |= TileAutotiler.MASK_S;
+                if (!isFloorAt(nx + 1, ny)) edgeMask |= TileAutotiler.MASK_E;
+                if (!isFloorAt(nx - 1, ny)) edgeMask |= TileAutotiler.MASK_W;
+                if (edgeMask == 0) {
+                    _destroyBuildingComponent(nx, ny);
+                } else {
+                    setEdgeWallInternal(nx, ny, wallType, edgeMask);
+                }
+            }
+        }
     }
 
-    private void setGroundTileInternal(int x, int y, TileType type) {
+    private boolean isFloorAt(int x, int y) {
+        TileType t = TileType.fromId(TileAutotiler.getCellId(_groundLayer, x, y));
+        return t != null && t.isFloor();
+    }
+
+    private TileType defaultWallForFloor(TileType floorType) {
+        switch (floorType) {
+            case FLOOR_ZEN_SAND:
+            case FLOOR_MONASTERY:
+                return TileType.WALL_SHOJI;
+            case FLOOR_PRISON:
+                return TileType.WALL_PRISON;
+            default:
+                return TileType.WALL_CONCRETE;
+        }
+    }
+
+    public void setGroundTile(int x, int y, TileType type) {
+        if (!inBounds(x, y) || !type.isGround()) return;
+        setGroundTileRaw(x, y, type);
+        // Update wider neighborhood for 4-tile-wide road span calculations
+        for (int dy = -2; dy <= 2; dy++) {
+            for (int dx = -2; dx <= 2; dx++) {
+                updateGroundCellVisuals(x + dx, y + dy);
+            }
+        }
+    }
+
+    public void setGroundTileRaw(int x, int y, TileType type) {
+        if (!inBounds(x, y) || !type.isGround()) return;
         Cell cell = _groundLayer.getCell(x, y);
         if (cell == null) {
             cell = new Cell();
@@ -672,14 +761,6 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         }
     }
 
-    private void updateGroundNeighborhood(int cx, int cy) {
-        for (int dy = -1; dy <= 1; dy++) {
-            for (int dx = -1; dx <= 1; dx++) {
-                updateGroundCellVisuals(cx + dx, cy + dy);
-            }
-        }
-    }
-
     private void updateGroundCellVisuals(int x, int y) {
         if (!inBounds(x, y)) return;
 
@@ -687,20 +768,15 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         TileType selfType = TileType.fromId(selfId);
         if (selfType == null || !selfType.isGround()) return;
 
-        // Street lane markings / intersections (only on STREET cells)
+        // Wide 2-lane road markings (outer curb shoulders, center amber divider, crosswalks)
         if (selfType == TileType.STREET) {
-            int streetMask = TileAutotiler.computeMask(_groundLayer, x, y, TileType.STREET.id);
-            Cell laneCell = _streetLaneLayer.getCell(x, y);
-            if (laneCell == null) {
-                laneCell = new Cell();
-                _streetLaneLayer.setCell(x, y, laneCell);
-            }
-            _autotiler.applyStreetLaneMask(laneCell, streetMask);
+            _autotiler.applyWideRoadMarkings(_groundLayer, _streetLaneLayer, _roadEdgeLayer, x, y);
         } else {
             _streetLaneLayer.setCell(x, y, null);
+            _roadEdgeLayer.setCell(x, y, null);
         }
 
-        // Transparent layered edge transitions for each higher-priority neighbor terrain
+        // Transparent layered edge transitions for higher-priority neighbor terrains
         for (TileType overlayType : TileType.OVERLAY_TERRAINS) {
             TiledMapTileLayer tLayer = _transitionLayers.get(overlayType);
             if (overlayType.priority <= selfType.priority) {
@@ -721,36 +797,13 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         }
     }
 
-    private void updateWallNeighborhood(int cx, int cy) {
-        for (int dy = -1; dy <= 1; dy++) {
-            for (int dx = -1; dx <= 1; dx++) {
-                updateWallCellVisuals(cx + dx, cy + dy);
-            }
-        }
-    }
-
-    private void updateWallCellVisuals(int x, int y) {
-        if (!inBounds(x, y)) return;
-        Cell cell = _buildingLayer.getCell(x, y);
-        if (cell == null || cell.getTile() == null) return;
-        TileType type = TileType.fromId(cell.getTile().getId());
-        if (type == null || !type.isWall()) return;
-
-        int mask = TileAutotiler.computeMask(_buildingLayer, x, y, type.id);
-        _autotiler.applyWallMask(cell, type, mask);
-    }
-
-    /**
-     * Recomputes autotiling for all placed ground, street, and wall tiles.
-     * Intended to run on boot load and on manual validation (not per frame).
-     */
     public void validateAutotiling() {
         ObjectSet<Long> dirtyGround = new ObjectSet<Long>();
         for (ObjectMap.Entry<Long, TileType> entry : _placedGround.entries()) {
             int x = (int) (entry.key >> 32);
             int y = (int) (entry.key & 0xffffffffL);
-            for (int dy = -1; dy <= 1; dy++) {
-                for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -2; dy <= 2; dy++) {
+                for (int dx = -2; dx <= 2; dx++) {
                     int nx = x + dx;
                     int ny = y + dy;
                     if (inBounds(nx, ny)) dirtyGround.add(tileKey(nx, ny));
@@ -766,31 +819,63 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
             if (!entry.value.isWall()) continue;
             int x = (int) (entry.key >> 32);
             int y = (int) (entry.key & 0xffffffffL);
-            updateWallCellVisuals(x, y);
-            wallsUpdated++;
+            Cell cell = _buildingLayer.getCell(x, y);
+            int mask = _wallMasks.get(entry.key, 0);
+            if (cell != null && mask != 0) {
+                _autotiler.applyWallEdgeMask(cell, entry.value, mask);
+                wallsUpdated++;
+            }
         }
 
-        Gdx.app.log("MessMap", "Validated autotiling: " + dirtyGround.size + " ground cells, " + wallsUpdated + " wall cells.");
+        Gdx.app.log("MessMap", "Validated autotiling: " + dirtyGround.size + " ground cells, " + wallsUpdated + " edge-wall cells.");
     }
 
     // -----------------------------------------------------------------------
-    // Building & Light Creation / Destruction
+    // Edge-Aligned Wall & Light Creation / Destruction
     // -----------------------------------------------------------------------
-    private boolean _createBuildingComponent(TileType wallType, int x, int y, boolean autotileNow)
-    {
-        if (!inBounds(x, y) || _buildingLayer.getCell(x, y) != null) return false;
+    public void setEdgeWallInternal(int x, int y, TileType wallType, int edgeMask) {
+        if (!inBounds(x, y) || (edgeMask & 0xF) == 0) return;
 
-        Sprite initialSprite = _atlas.createSprite(wallType.baseRegion);
-        BuildingComponent buildingComponent = BuildingFactory.getInstance().createBuildingComponent(this, _buildingLayer, initialSprite, wallType, x, y);
-        _gameObjectByCell.put(buildingComponent.cell, buildingComponent);
-        _gameObjects.add(buildingComponent);
-        _placedObjects.put(tileKey(x, y), wallType);
+        // Replace any previous wall/body on this cell cleanly
+        _destroyBuildingComponent(x, y);
 
-        if (autotileNow) {
-            updateWallNeighborhood(x, y);
-        }
+        Cell cell = new Cell();
+        if (!_autotiler.applyWallEdgeMask(cell, wallType, edgeMask)) return;
+        _buildingLayer.setCell(x, y, cell);
 
-        return true;
+        // Build thin Box2D fixtures matching the exact outer edges of the tile!
+        int xPos = x * tileWidth;
+        int yPos = y * tileHeight;
+        BodyDef bd = new BodyDef();
+        bd.type = BodyDef.BodyType.StaticBody;
+        bd.position.set((xPos + tileWidth * 0.5f) / MessGame.PIXELS_PER_METER, (yPos + tileHeight * 0.5f) / MessGame.PIXELS_PER_METER);
+        Body body = world.createBody(bd);
+
+        float hw = (tileWidth * 0.5f) / MessGame.PIXELS_PER_METER;
+        float hh = (tileHeight * 0.5f) / MessGame.PIXELS_PER_METER;
+        float ht = (EDGE_WALL_THICKNESS_PX * 0.5f) / MessGame.PIXELS_PER_METER;
+
+        if ((edgeMask & TileAutotiler.MASK_N) != 0) addBoxFixture(body, hw, ht, 0f, hh - ht);
+        if ((edgeMask & TileAutotiler.MASK_S) != 0) addBoxFixture(body, hw, ht, 0f, -hh + ht);
+        if ((edgeMask & TileAutotiler.MASK_E) != 0) addBoxFixture(body, ht, hh, hw - ht, 0f);
+        if ((edgeMask & TileAutotiler.MASK_W) != 0) addBoxFixture(body, ht, hh, -hw + ht, 0f);
+
+        BoundingBox box = new BoundingBox(new Vector3(xPos, yPos, 0), new Vector3(xPos + tileWidth, yPos + tileHeight, 0));
+        BuildingComponent bc = new BuildingComponent();
+        bc.init(body, cell, box);
+
+        long key = tileKey(x, y);
+        _gameObjectByCell.put(cell, bc);
+        _gameObjects.add(bc);
+        _placedObjects.put(key, wallType);
+        _wallMasks.put(key, edgeMask & 0xF);
+    }
+
+    private void addBoxFixture(Body body, float hx, float hy, float cx, float cy) {
+        PolygonShape shape = new PolygonShape();
+        shape.setAsBox(hx, hy, new com.badlogic.gdx.math.Vector2(cx, cy), 0f);
+        body.createFixture(shape, 0f);
+        shape.dispose();
     }
 
     private boolean _destroyBuildingComponent(int x, int y)
@@ -808,13 +893,13 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         }
 
         _buildingLayer.setCell(x, y, null);
-        _placedObjects.remove(tileKey(x, y));
-        updateWallNeighborhood(x, y);
-
+        long key = tileKey(x, y);
+        _placedObjects.remove(key);
+        _wallMasks.remove(key);
         return true;
     }
 
-    private boolean _createLight(TileType lightType, int x, int y, boolean activeCheck)
+    public boolean placeLightInternal(TileType lightType, int x, int y, boolean activeCheck)
     {
         if (!inBounds(x, y) || _buildingLayer.getCell(x, y) != null) return false;
 
@@ -825,11 +910,11 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         GameLight light = new GameLight();
         light.init(cell, onSprite, offSprite, GameLight.TYPE_LIGHT_POINT, lightType.id, rayHandler);
         if (lightType == TileType.WALKWAY_LIGHT) {
-            light.setDistance((32 * 5f) / MessGame.PIXELS_PER_METER);
+            light.setDistance((32 * 5.5f) / MessGame.PIXELS_PER_METER);
             light.setColor(new Color(0.28f, 0.90f, 0.86f, 0.65f));
         } else {
-            light.setDistance((32 * 9f) / MessGame.PIXELS_PER_METER);
-            light.setColor(new Color(0.98f, 0.72f, 0.34f, 0.62f));
+            light.setDistance((32 * 10f) / MessGame.PIXELS_PER_METER);
+            light.setColor(new Color(0.98f, 0.72f, 0.34f, 0.60f));
         }
         light.setPosition(((x * tileWidth) + (tileWidth / 2f)) / MessGame.PIXELS_PER_METER, ((y * tileHeight) + (tileHeight / 2f)) / MessGame.PIXELS_PER_METER);
 
@@ -839,7 +924,7 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         _placedObjects.put(tileKey(x, y), lightType);
 
         if (activeCheck) {
-            light.setActive(_currentAmbientLight < 0.35f);
+            light.setActive(_currentAmbientLight < 0.36f);
         }
 
         return true;
@@ -860,47 +945,28 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
 
         _buildingLayer.setCell(x, y, null);
         _placedObjects.remove(tileKey(x, y));
-
         return true;
     }
 
     private void _setAmbientLight(float amount)
     {
         _currentAmbientLight = amount;
-
-        if (_currentAmbientLight < MIN_LIGHT)
-        {
-            _currentAmbientLight = MIN_LIGHT;
-        }
-        else if (_currentAmbientLight > MAX_LIGHT)
-        {
-            _currentAmbientLight = MAX_LIGHT;
-        }
-
+        if (_currentAmbientLight < MIN_LIGHT) _currentAmbientLight = MIN_LIGHT;
+        else if (_currentAmbientLight > MAX_LIGHT) _currentAmbientLight = MAX_LIGHT;
         rayHandler.setAmbientLight(_currentAmbientLight, _currentAmbientLight, _currentAmbientLight, 1f);
     }
 
-    // A* Functions
     @Override
-    public int getWidthInTiles() {
-        return width;
-    }
+    public int getWidthInTiles() { return width; }
+    @Override
+    public int getHeightInTiles() { return height; }
+    @Override
+    public void pathFinderVisited(int x, int y) {}
 
     @Override
-    public int getHeightInTiles() {
-        return height;
-    }
-
-    @Override
-    public void pathFinderVisited(int x, int y) {
-    }
-
-    @Override
-    public boolean blocked(PathFindingContext context, int tx, int ty)
-    {
+    public boolean blocked(PathFindingContext context, int tx, int ty) {
         TiledMapTileLayer.Cell cell = _buildingLayer.getCell(tx, ty);
-        if (cell != null && cell.getTile() != null)
-        {
+        if (cell != null && cell.getTile() != null) {
             TileType type = TileType.fromId(cell.getTile().getId());
             if (type != null && type.isWall()) return true;
         }

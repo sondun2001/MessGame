@@ -1,7 +1,7 @@
 # MessGame — Project Memory
 
 > Living reference for both humans and AI agents working in `MessGame`.
-> Last updated: 2026-12-29
+> Last updated: 2026-12-30
 
 ## Overview
 - **Engine / Stack**: libGDX (Java, Gradle 8.13), Box2D physics, `box2dlights` dynamic lighting, `gdx-ai` steering/FSM/behavior trees, `gdx-controllers`, Ashley (present as a dependency, not yet wired in).
@@ -10,7 +10,9 @@
 - **Other Gradle modules**: `core`, `lwjgl3`, `android`, `html`, `ios`, `headless`.
 
 ## Goals
-- **Agents**: Plan to make agents 3D modeled and animated (not prioritizing 2D agent sprite artwork for now; `support` is a temporary top-down placeholder token).
+- **Visual Theme**: Futuristic dystopia blended with pockets of spiritual / Japanese-inspired natural elements (inspired by rainy neon alley pixel art).
+- **Agents**: Plan to make agents 3D modeled and animated (using role-based 2D top-down tokens as placeholders for now).
+- **Vehicles**: Plan to make vehicles 3D modeled and animated (using true-to-scale 2D top-down sprites as placeholders for now).
 
 ## Build & Run Commands (Windows PowerShell)
 - **Compile desktop**: `.\gradlew.bat lwjgl3:compileJava`
@@ -88,24 +90,29 @@ On `MessGame.resize(width, height)`:
 - Clamps camera to map bounds when following or zooming. Free drag-panning is skipped while a target is assigned.
 
 ### 5. Map, World & Services (`map/`, `services/`)
-- `TileType` (`map/TileType.java`): Enum for all ground terrains (`STREET`, `DIRT`, `GRASS`, `WALKWAY`, `SIDEWALK` ordered by transition priority 0→4), unfinished autotiled walls (`WALL_WOOD`, `WALL_CONCRETE`), and lights (`STREET_LIGHT`, `WALKWAY_LIGHT`).
-- `TileAutotiler` (`map/TileAutotiler.java`): Minimal-tile 4-bit cardinal autotiling (`N=1, E=2, S=4, W=8`) using 5–6 rotatable base shapes per family via libGDX `Cell.setRotation(...)`. Runs **only** on tile placement/removal (`3×3` neighborhood), boot load, and manual validation (`V`).
-- `WorldSaveData` (`map/WorldSaveData.java`): JSON save container serialized via libGDX `Json` to `saves/world_map.json` on exit (`MessGame.dispose()` → `MessMap.dispose()` → `saveWorld()`) and loaded on boot (`loadWorld()`). If no save file exists yet, `MessMap.seedStarterBlock()` seeds an atmospheric urban alley block near spawn.
-- `MessMap`: Owns the `TiledMap`, `OrthoCamController`, `RayHandler`, `World` contact listener, layered `TiledMapTileLayer`s (ground base, transparent street lane markings, sparse priority-ordered transparent terrain edge overlays for `DIRT`/`GRASS`/`WALKWAY`/`SIDEWALK`, building/light layer, tall object layer), `TextureAtlas`, `_gameObjects`, and `_agents`.
-  - Default spawned agents (`MAX_LOCAL_SLOTS = 3`):
-    1. `(240, 240)` px — `AIAgentController`
-    2. `(280, 260)` px — `GamepadAgentController`
-    3. `(320, 240)` px — `KeyboardAgentController` (default camera target)
-  - Build mode keys: `1` Wood Wall (unfinished), `2` Concrete Wall (unfinished), `3` Street Light (warm amber), `4` Walkway Light (cyan bollard), `5` Grass, `6` Dirt, `7` Walkway, `8` Sidewalk, `9` Street, `V` validate autotiling, `0`/`Esc` Play mode.
-  - Clicking an existing wall/light cell in a build mode destroys it and re-autotiles its `3×3` neighborhood.
+- `TileType` (`map/TileType.java`): Enum for ground terrains (`STREET`, `DIRT`, `GRASS`, `WALKWAY`, `SIDEWALK` ordered by transition priority 0→4), interior property floors (`FLOOR_ZEN_SAND`, `FLOOR_KOI_WATER`, `FLOOR_POLICE`, `FLOOR_HOSPITAL`, `FLOOR_MONASTERY`, `FLOOR_PRISON`), edge-aligned perimeter walls (`WALL_WOOD`, `WALL_CONCRETE`, `WALL_PRISON`, `WALL_SHOJI`), and lights (`STREET_LIGHT`, `WALKWAY_LIGHT`).
+- `TileAutotiler` (`map/TileAutotiler.java`): Minimal-tile 4-bit cardinal autotiling (`N=1, E=2, S=4, W=8`) using 5–6 rotatable base shapes per family via libGDX `Cell.setRotation(...)`.
+  - **Road Scale**: `1` tile (`32px`) = motorcycle, `2` tiles (`64px`) = single car/truck lane, `4` tiles (`128px`) = 2-lane avenue with outer curb shoulders (`_roadEdgeLayer`), dashed amber center dividers, and intersection crosswalks (`_streetLaneLayer`).
+  - **Edge-Aligned Walls**: Thin `6px` perimeter wall bands sit on the outer edges of tiles (`_wallMasks`) with matching thin static Box2D edge fixtures so room interiors stay spacious. Painting a floor tile automatically wraps its outer perimeter edges with walls.
+  - Runs **only** on tile placement/removal, boot load, city generation, and manual validation (`V`).
+- `CityGenerator` (`map/CityGenerator.java`): Procedurally generates a dystopian-Japanese city district on 4-tile-wide avenues with 5 properties: **Zen Garden** (NW), **Buddhist Monastery** (NE), **Police Station** (SW), **Hospital** (SE), and **Prison** (Far NE), populated with lights, parked vehicles, and role-based NPCs.
+- `MapProp` (`entities/MapProp.java`): Lightweight renderer for parked placeholder vehicles and stationary role-based agent placeholders.
+- `WorldSaveData` (`map/WorldSaveData.java`): JSON save container (`CURRENT_VERSION = 2`, default `version = 0` so legacy files missing a version field auto-upgrade, optional `mask` field for edge walls). Saved to `saves/world_map.json` on exit with `json.setUsePrototypes(false)` and loaded on boot.
+- `MessMap`: Owns the `TiledMap`, `OrthoCamController`, `RayHandler`, `World` contact listener, layered `TiledMapTileLayer`s (ground base, wide road outer edges, street lanes/crosswalks, sparse priority-ordered transparent terrain edge overlays, edge-aligned building/light layer, tall object layer), `_props`, `TextureAtlas`, `_gameObjects`, and `_agents`.
+  - Default spawned agents (`MAX_LOCAL_SLOTS = 3`) near the main avenue intersection (`30×32, 22×32`):
+    1. `AIAgentController` (`agent_police`)
+    2. `GamepadAgentController` (`agent_monk`)
+    3. `KeyboardAgentController` (`agent_civilian`, default camera target)
+  - Build mode keys: `1` Wood Edge Wall, `2` Concrete Edge Wall, `3` Prison Bar Wall, `4` Shoji Timber Wall, `5` Street Light (amber), `6` Walkway Light (cyan), `7` Walkway, `8` Sidewalk, `9` Street, `F` cycle interior floor tiles (auto-wraps outer edges with walls), `G` regenerate city, `V` validate autotiling, `0`/`Esc` Play mode.
+  - Clicking an existing wall/light cell in a build mode removes it.
 - `ControllerManager`: Listens for gamepad connections/disconnects and posts `ButtonDownEvent` (`JOIN`) to `EventBus`. `MessMap.buttonDown` assigns joining controllers to available `AIAgentController` slots.
 - `BuildingFactory`: Creates physical tile building components with `TileType`-specific IDs and Box2D static bodies.
 - `NetworkManager` / `GameManager`: Early stubs.
 
 ## Assets
-- Texture atlas: `assets/data/MessAssets.pack` + `assets/data/MessAssets.png` (`476×204`, `RGBA8888`, `Nearest` filter, `32×32` px tiles with 1px extruded padding on a `34` px stride).
-- Visual style: Rainy nighttime cyberpunk urban alley palette (dark indigo/slate shadows, wet mauve cobblestones, cyan/teal neon reflections, warm amber street glow).
-- 54 total tiles covering base ground (`grass`, `grass_var`, `dirt`, `dirt_var`, `walkway`, `sidewalk`, `street`), transparent rotatable edge overlays (`*_edge_1/2_adj/2_opp/3/4`), street lane markings/crosswalks (`street_lane_*`), unfinished wood & concrete walls (`wall_wood_*`, `wall_concrete_*`), street & walkway lights (`street_light_on/off`, `walkway_light_on/off`), plus shared/legacy regions (`crosshair`, `light_on`, `light_off`, `support`, `wall`).
+- Texture atlas: `assets/data/MessAssets.pack` + `assets/data/MessAssets.png` (`544×376`, `RGBA8888`, `Nearest` filter; `32×32` px tiles with 1px extruded padding on a `34` px stride + variable-size vehicle band at bottom).
+- Visual style: Rainy nighttime cyberpunk urban alley blended with serene Japanese/spiritual elements (dark indigo/slate shadows, wet mauve cobblestones, cyan/teal neon reflections, warm amber street glow, raked sand, koi water, tatami wood, glowing shoji screens).
+- **77 tiles + 5 vehicles**: base ground & property floors, transparent rotatable edge overlays (`*_edge_*`), wide road overlays (`road_outer_edge`, `road_center_line`, `road_crosswalk`, `road_stop_bar`) + narrow `street_lane_*`, edge-aligned perimeter walls (`wall_wood_edge_*`, `wall_concrete_edge_*`, `wall_prison_edge_*`, `wall_shoji_edge_*`), lights (`street_light_on/off`, `walkway_light_on/off`), role-based agent placeholders (`agent_civilian`, `agent_police`, `agent_medic`, `agent_monk`, `agent_guard`, `agent_inmate`), and true-to-scale vehicle placeholders (`veh_motorcycle` `18×30`, `veh_sedan` `32×56`, `veh_police` `32×58`, `veh_ambulance` `38×68`, `veh_truck` `42×84`).
 
 ## Known Quirks / Notes
 - Legacy `ai/*.tree` behavior-tree files and `ai/human/*` / `ai/dog/*` task classes still exist in the repo, though `AIAgentController` now drives the NPC directly with real-time steering/evasion.

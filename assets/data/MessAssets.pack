@@ -1,6 +1,6 @@
 
 MessAssets.png
-size: 476,204
+size: 544,376
 format: RGBA8888
 filter: Nearest,Nearest
 repeat: none
@@ -53,332 +53,528 @@ street
   orig: 32, 32
   offset: 0, 0
   index: -1
-crosshair
+floor_zen_sand
   rotate: false
   xy: 239, 1
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-light_on
+floor_koi_water
   rotate: false
   xy: 273, 1
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-light_off
+floor_police
   rotate: false
   xy: 307, 1
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-support
+floor_hospital
   rotate: false
   xy: 341, 1
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-street_light_on
+floor_monastery
   rotate: false
   xy: 375, 1
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-street_light_off
+floor_prison
   rotate: false
   xy: 409, 1
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-walkway_light_on
+crosshair
   rotate: false
   xy: 443, 1
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-grass_edge_1
+light_on
+  rotate: false
+  xy: 477, 1
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+light_off
+  rotate: false
+  xy: 511, 1
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+street_light_on
   rotate: false
   xy: 1, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-grass_edge_2_adj
+street_light_off
   rotate: false
   xy: 35, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-grass_edge_2_opp
+walkway_light_on
   rotate: false
   xy: 69, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-grass_edge_3
+walkway_light_off
   rotate: false
   xy: 103, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-grass_edge_4
+support
   rotate: false
   xy: 137, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-dirt_edge_1
+agent_civilian
   rotate: false
   xy: 171, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-dirt_edge_2_adj
+agent_police
   rotate: false
   xy: 205, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-dirt_edge_2_opp
+agent_medic
   rotate: false
   xy: 239, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-dirt_edge_3
+agent_monk
   rotate: false
   xy: 273, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-dirt_edge_4
+agent_guard
   rotate: false
   xy: 307, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-walkway_light_off
+agent_inmate
   rotate: false
   xy: 341, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-walkway_edge_1
+road_outer_edge
   rotate: false
   xy: 375, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-walkway_edge_2_adj
+road_center_line
   rotate: false
   xy: 409, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-walkway_edge_2_opp
+road_crosswalk
   rotate: false
   xy: 443, 35
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-walkway_edge_3
+road_stop_bar
+  rotate: false
+  xy: 477, 35
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+grass_edge_1
+  rotate: false
+  xy: 511, 35
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+grass_edge_2_adj
   rotate: false
   xy: 1, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-walkway_edge_4
+grass_edge_2_opp
   rotate: false
   xy: 35, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-sidewalk_edge_1
+grass_edge_3
   rotate: false
   xy: 69, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-sidewalk_edge_2_adj
+grass_edge_4
   rotate: false
   xy: 103, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-sidewalk_edge_2_opp
+dirt_edge_1
   rotate: false
   xy: 137, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-sidewalk_edge_3
+dirt_edge_2_adj
   rotate: false
   xy: 171, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-sidewalk_edge_4
+dirt_edge_2_opp
   rotate: false
   xy: 205, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-street_lane_0
+dirt_edge_3
   rotate: false
   xy: 239, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-street_lane_1
+dirt_edge_4
   rotate: false
   xy: 273, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-street_lane_2_adj
+walkway_edge_1
   rotate: false
   xy: 307, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-street_lane_2_opp
+walkway_edge_2_adj
   rotate: false
   xy: 341, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-street_lane_3
+walkway_edge_2_opp
   rotate: false
   xy: 375, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-street_lane_4
+walkway_edge_3
   rotate: false
   xy: 409, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall_wood_0
+walkway_edge_4
   rotate: false
   xy: 443, 69
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall_wood_1
+sidewalk_edge_1
+  rotate: false
+  xy: 477, 69
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+sidewalk_edge_2_adj
+  rotate: false
+  xy: 511, 69
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+sidewalk_edge_2_opp
   rotate: false
   xy: 1, 103
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall_wood_2_adj
+sidewalk_edge_3
   rotate: false
   xy: 35, 103
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall_wood_2_opp
+sidewalk_edge_4
   rotate: false
   xy: 69, 103
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall_wood_3
+street_lane_0
   rotate: false
   xy: 103, 103
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall_wood_4
+street_lane_1
   rotate: false
   xy: 137, 103
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall_concrete_0
+street_lane_2_adj
   rotate: false
   xy: 171, 103
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall_concrete_1
+street_lane_2_opp
   rotate: false
   xy: 205, 103
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall_concrete_2_adj
+street_lane_3
   rotate: false
   xy: 239, 103
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall_concrete_2_opp
+street_lane_4
   rotate: false
   xy: 273, 103
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall_concrete_3
+wall_wood_edge_1
   rotate: false
   xy: 307, 103
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall_concrete_4
+wall_wood_edge_2_adj
   rotate: false
   xy: 341, 103
   size: 32, 32
   orig: 32, 32
   offset: 0, 0
   index: -1
-wall
+wall_wood_edge_2_opp
   rotate: false
   xy: 375, 103
   size: 32, 32
   orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_wood_edge_3
+  rotate: false
+  xy: 409, 103
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_wood_edge_4
+  rotate: false
+  xy: 443, 103
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_concrete_edge_1
+  rotate: false
+  xy: 477, 103
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_concrete_edge_2_adj
+  rotate: false
+  xy: 511, 103
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_concrete_edge_2_opp
+  rotate: false
+  xy: 1, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_concrete_edge_3
+  rotate: false
+  xy: 35, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_concrete_edge_4
+  rotate: false
+  xy: 69, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_prison_edge_1
+  rotate: false
+  xy: 103, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_prison_edge_2_adj
+  rotate: false
+  xy: 137, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_prison_edge_2_opp
+  rotate: false
+  xy: 171, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_prison_edge_3
+  rotate: false
+  xy: 205, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_prison_edge_4
+  rotate: false
+  xy: 239, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_shoji_edge_1
+  rotate: false
+  xy: 273, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_shoji_edge_2_adj
+  rotate: false
+  xy: 307, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_shoji_edge_2_opp
+  rotate: false
+  xy: 341, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_shoji_edge_3
+  rotate: false
+  xy: 375, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+wall_shoji_edge_4
+  rotate: false
+  xy: 409, 137
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+veh_motorcycle
+  rotate: false
+  xy: 2, 276
+  size: 18, 30
+  orig: 18, 30
+  offset: 0, 0
+  index: -1
+veh_sedan
+  rotate: false
+  xy: 28, 276
+  size: 32, 56
+  orig: 32, 56
+  offset: 0, 0
+  index: -1
+veh_police
+  rotate: false
+  xy: 68, 276
+  size: 32, 56
+  orig: 32, 56
+  offset: 0, 0
+  index: -1
+veh_ambulance
+  rotate: false
+  xy: 108, 276
+  size: 38, 68
+  orig: 38, 68
+  offset: 0, 0
+  index: -1
+veh_truck
+  rotate: false
+  xy: 154, 276
+  size: 42, 84
+  orig: 42, 84
   offset: 0, 0
   index: -1

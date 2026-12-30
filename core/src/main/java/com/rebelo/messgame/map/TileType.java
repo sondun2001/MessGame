@@ -1,9 +1,8 @@
 package com.rebelo.messgame.map;
 
 /**
- * Defines all world tile types across ground terrains, autotiled walls, and lights.
- * Ground terrains are ordered by transition priority (higher priority terrains overlap
- * lower priority neighbors using transparent edge overlay tiles).
+ * Defines all world tile types across ground terrains, interior floors,
+ * edge-aligned autotiled walls, and lights.
  */
 public enum TileType {
     // Ground terrains (lowest -> highest overlap priority)
@@ -13,9 +12,19 @@ public enum TileType {
     WALKWAY(13, Category.GROUND, 3, "walkway", "walkway_edge_"),
     SIDEWALK(14, Category.GROUND, 4, "sidewalk", "sidewalk_edge_"),
 
-    // Autotiled building walls (unfinished materials)
-    WALL_WOOD(1, Category.WALL, 0, "wall_wood_0", "wall_wood_"),
-    WALL_CONCRETE(3, Category.WALL, 0, "wall_concrete_0", "wall_concrete_"),
+    // Property / interior floors (auto-frame with edge walls when placed)
+    FLOOR_ZEN_SAND(15, Category.FLOOR, 3, "floor_zen_sand", null),
+    FLOOR_KOI_WATER(16, Category.FLOOR, 3, "floor_koi_water", null),
+    FLOOR_POLICE(17, Category.FLOOR, 4, "floor_police", null),
+    FLOOR_HOSPITAL(18, Category.FLOOR, 4, "floor_hospital", null),
+    FLOOR_MONASTERY(19, Category.FLOOR, 4, "floor_monastery", null),
+    FLOOR_PRISON(20, Category.FLOOR, 4, "floor_prison", null),
+
+    // Edge-aligned autotiled perimeter walls (sit on outer 6px edge of the tile!)
+    WALL_WOOD(1, Category.WALL, 0, "wall_wood_edge_1", "wall_wood_edge_"),
+    WALL_CONCRETE(3, Category.WALL, 0, "wall_concrete_edge_1", "wall_concrete_edge_"),
+    WALL_PRISON(5, Category.WALL, 0, "wall_prison_edge_1", "wall_prison_edge_"),
+    WALL_SHOJI(6, Category.WALL, 0, "wall_shoji_edge_1", "wall_shoji_edge_"),
 
     // Lights
     STREET_LIGHT(2, Category.LIGHT, 0, "street_light_on", "street_light_off"),
@@ -23,6 +32,7 @@ public enum TileType {
 
     public enum Category {
         GROUND,
+        FLOOR,
         WALL,
         LIGHT
     }
@@ -42,7 +52,11 @@ public enum TileType {
     }
 
     public boolean isGround() {
-        return category == Category.GROUND;
+        return category == Category.GROUND || category == Category.FLOOR;
+    }
+
+    public boolean isFloor() {
+        return category == Category.FLOOR;
     }
 
     public boolean isWall() {
@@ -55,13 +69,21 @@ public enum TileType {
 
     public String getDisplayName() {
         switch (this) {
-            case STREET: return "Street";
+            case STREET: return "Street (2-Lane Wide)";
             case DIRT: return "Dirt";
             case GRASS: return "Grass";
             case WALKWAY: return "Walkway";
             case SIDEWALK: return "Sidewalk";
-            case WALL_WOOD: return "Wood Wall (Unfinished)";
-            case WALL_CONCRETE: return "Concrete Wall (Unfinished)";
+            case FLOOR_ZEN_SAND: return "Zen Sand Floor";
+            case FLOOR_KOI_WATER: return "Koi Pond Water";
+            case FLOOR_POLICE: return "Police Floor";
+            case FLOOR_HOSPITAL: return "Hospital Floor";
+            case FLOOR_MONASTERY: return "Monastery Tatami";
+            case FLOOR_PRISON: return "Prison Concrete Floor";
+            case WALL_WOOD: return "Wood Edge Wall";
+            case WALL_CONCRETE: return "Concrete Edge Wall";
+            case WALL_PRISON: return "Prison Bar Wall";
+            case WALL_SHOJI: return "Shoji Timber Wall";
             case STREET_LIGHT: return "Street Light";
             case WALKWAY_LIGHT: return "Walkway Light";
             default: return name();
