@@ -25,8 +25,36 @@ import com.badlogic.gdx.utils.Json;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.badlogic.gdx.utils.TimeUtils;
+import com.badlogic.ashley.core.Entity;
+import com.badlogic.gdx.ai.btree.BehaviorTree;
+import com.badlogic.gdx.ai.btree.utils.BehaviorTreeParser;
+import com.badlogic.gdx.math.MathUtils;
 import com.rebelo.messgame.MessGame;
 import com.rebelo.messgame.ai.steering.Box2dSteeringEntity;
+import com.rebelo.messgame.ecs.components.AgentComponent;
+import com.rebelo.messgame.ecs.components.BehaviorTreeComponent;
+import com.rebelo.messgame.ecs.components.CameraTargetComponent;
+import com.rebelo.messgame.ecs.components.CrosshairComponent;
+import com.rebelo.messgame.ecs.components.EnlightenedComponent;
+import com.rebelo.messgame.ecs.components.HabitsComponent;
+import com.rebelo.messgame.ecs.components.IntentComponent;
+import com.rebelo.messgame.ecs.components.KarmaLedgerComponent;
+import com.rebelo.messgame.ecs.components.LightComponent;
+import com.rebelo.messgame.ecs.components.Mappers;
+import com.rebelo.messgame.ecs.components.NeedsComponent;
+import com.rebelo.messgame.ecs.components.PhysicsBodyComponent;
+import com.rebelo.messgame.ecs.components.PropComponent;
+import com.rebelo.messgame.ecs.components.ScheduleComponent;
+import com.rebelo.messgame.ecs.components.SpriteRenderComponent;
+import com.rebelo.messgame.ecs.components.TransformComponent;
+import com.rebelo.messgame.ecs.components.WorkerComponent;
+import com.rebelo.messgame.ecs.systems.CameraFollowSystem;
+import com.rebelo.messgame.ecs.systems.DayNightSystem;
+import com.rebelo.messgame.ecs.systems.InputSystem;
+import com.rebelo.messgame.ecs.systems.LightingSystem;
+import com.rebelo.messgame.ecs.systems.SpriteRenderSystem;
+import com.rebelo.messgame.ecs.systems.TileMapRenderSystem;
+import com.rebelo.messgame.sim.SimulationWorld;
 import com.rebelo.messgame.controllers.AIAgentController;
 import com.rebelo.messgame.controllers.ButtonDownEvent;
 import com.rebelo.messgame.controllers.GamepadAgentController;
@@ -56,15 +84,14 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
 
     private static final int MAX_LOCAL_SLOTS = 3;
 
-    private static final float MIN_LIGHT = 0.22f;
-    private static final float MAX_LIGHT = 0.52f;
-    private static final float LIGHT_DELTA = 0.08f;
-
-    private static final float PHYSICS_STEP = 1/60f;
-    public static final int VELOCITYITERATIONS = 6;
-    public static final int POSITIONITERATIONS = 3;
-
-    private static final float DAY_NIGHT_LENGTH = 50f;
+    private SimulationWorld _simWorld;
+    private InputSystem _inputSystem;
+    private CameraFollowSystem _cameraFollowSystem;
+    private TileMapRenderSystem _tileMapRenderSystem;
+    private SpriteRenderSystem _spriteRenderSystem;
+    private LightingSystem _lightingSystem;
+    private Entity _policeEntity;
+    private BehaviorTreeParser<Entity> _btParser;
 
     private TiledMap _map;
     private OrthographicCamera _camera;
@@ -89,8 +116,6 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
 
     // Lights
     private float _currentAmbientLight = 0.24f;
-    private float _currentElapsedTOD;
-    private boolean _gettingDark;
 
     // Layers
     private TiledMapTileLayer _groundLayer;
@@ -207,7 +232,35 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         rayHandler.setShadows(true);
         rayHandler.setBlur(true);
         rayHandler.setCulling(true);
+
+        // Headless-safe Ashley ECS simulation world + client-only systems
+        _simWorld = new SimulationWorld(this.world, false, width, height, tileWidth, tileHeight);
+        _inputSystem = new InputSystem(_camera, 5);
+        _cameraFollowSystem = new CameraFollowSystem(_cameraController, 190);
+        _tileMapRenderSystem = new TileMapRenderSystem(_renderer, _camera, 195);
+        _spriteRenderSystem = new SpriteRenderSystem(_tileMapSpriteBatch, 200);
+        _lightingSystem = new LightingSystem(rayHandler, _camera, _simWorld.getDayNightSystem(), 210);
+
+        _simWorld.getEngine().addSystem(_inputSystem);
+        _simWorld.getEngine().addSystem(_cameraFollowSystem);
+        _simWorld.getEngine().addSystem(_tileMapRenderSystem);
+        _simWorld.getEngine().addSystem(_spriteRenderSystem);
+        _simWorld.getEngine().addSystem(_lightingSystem);
+
+        ProjectileFactory.getInstance().attachEngine(_simWorld.getEngine(), true);
+
+        _simWorld.getDayNightSystem().setListener(new DayNightSystem.AmbientLightListener() {
+            @Override
+            public void onAmbientLightChanged(float ambientLight) {
+                _currentAmbientLight = ambientLight;
+                if (rayHandler != null) {
+                    rayHandler.setAmbientLight(ambientLight, ambientLight, ambientLight, 1f);
+                }
+            }
+        });
         _setAmbientLight(_currentAmbientLight);
+
+        _btParser = new BehaviorTreeParser<Entity>(BehaviorTreeParser.DEBUG_NONE);
 
         // Layer 0: Base opaque ground layer (default filled with Grass)
         _groundLayer = new TiledMapTileLayer(width, height, tileWidth, tileHeight);
@@ -257,18 +310,79 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         HumanAgent agent = HumanAgentFactory.getInstance().createAgent(_atlas.createSprite("agent_police"), new Agent(), this, spawnX - 96, spawnY);
         agent.setController(new AIAgentController(agent));
         _agents.add(agent);
+        _policeEntity = registerAgentEntity(agent, "police", 0, IntentComponent.Source.AI);
+        _policeEntity.add(new WorkerComponent());
+        attachBehaviorTree(_policeEntity, "ai/human_combat.tree");
 
         agent = HumanAgentFactory.getInstance().createAgent(_atlas.createSprite("agent_monk"), new Agent(), this, spawnX + 96, spawnY + 48);
         agent.setController(new GamepadAgentController(agent));
         _agents.add(agent);
+        Entity monkEntity = registerAgentEntity(agent, "monk", 1, IntentComponent.Source.GAMEPAD);
+        monkEntity.add(new EnlightenedComponent(0.95f));
+        KarmaLedgerComponent monkKarma = Mappers.karma.get(monkEntity);
+        if (monkKarma != null) {
+            monkKarma.log(0f, "meditate", "non_dual_compassion", 10f, 0f);
+            monkKarma.enlightenmentProgress = 1f;
+        }
 
         agent = HumanAgentFactory.getInstance().createAgent(_agentPlaceholderSprite, new Agent(), this, spawnX, spawnY);
         agent.setController(new KeyboardAgentController(agent, _camera));
         _agents.add(agent);
+        Entity playerEntity = registerAgentEntity(agent, "civilian", 2, IntentComponent.Source.PLAYER);
+        playerEntity.add(new CameraTargetComponent());
 
         setCameraTarget(agent);
 
         EventBus.getInstance().register(this);
+    }
+
+    private Entity registerAgentEntity(HumanAgent agent, String role, int slotIndex, IntentComponent.Source intentSource) {
+        Entity entity = _simWorld.createEntity();
+        Body body = agent.getBody();
+        entity.add(new TransformComponent(body.getPosition().x, body.getPosition().y, body.getAngle(), agent.getBoundingRadius()));
+        entity.add(new PhysicsBodyComponent(body));
+        entity.add(new AgentComponent(role, slotIndex, agent));
+
+        IntentComponent intent = new IntentComponent();
+        intent.source = intentSource;
+        entity.add(intent);
+
+        entity.add(new NeedsComponent());
+        entity.add(new KarmaLedgerComponent());
+        entity.add(new HabitsComponent());
+        entity.add(new ScheduleComponent());
+
+        entity.add(new SpriteRenderComponent((Sprite) agent.getRegion(), SpriteRenderComponent.LAYER_AGENT));
+        Sprite crosshair = _atlas.createSprite("crosshair");
+        if (crosshair != null) {
+            entity.add(new CrosshairComponent(crosshair));
+        }
+        return entity;
+    }
+
+    private void attachBehaviorTree(Entity entity, String treePath) {
+        try {
+            FileHandle fh = Gdx.files.internal(treePath);
+            if (!fh.exists()) {
+                Gdx.app.error("MessMap", "Behavior tree not found: " + treePath);
+                return;
+            }
+            BehaviorTree<Entity> tree = _btParser.parse(fh, entity);
+            entity.add(new BehaviorTreeComponent(tree));
+            Gdx.app.log("MessMap", "Attached BehaviorTree " + treePath + " to entity.");
+        } catch (Exception e) {
+            Gdx.app.error("MessMap", "Failed to load BehaviorTree " + treePath, e);
+        }
+    }
+
+    public String getNpcStateLabel() {
+        if (_policeEntity == null) return "N/A";
+        BehaviorTreeComponent btc = Mappers.behaviorTree.get(_policeEntity);
+        return (btc != null) ? btc.activeState : "NONE";
+    }
+
+    public SimulationWorld getSimulationWorld() {
+        return _simWorld;
     }
 
     public String getBuildModeName() {
@@ -286,7 +400,20 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
     public void addProp(String regionName, float tileX, float tileY, float rotationDeg) {
         Sprite s = _atlas.createSprite(regionName);
         if (s == null) return;
-        _props.add(new MapProp(regionName, s, tileX * tileWidth, tileY * tileHeight, rotationDeg));
+        float px = tileX * tileWidth;
+        float py = tileY * tileHeight;
+        _props.add(new MapProp(regionName, s, px, py, rotationDeg));
+
+        if (_simWorld != null) {
+            Entity propEntity = _simWorld.createEntity();
+            propEntity.add(new TransformComponent(
+                px / MessGame.PIXELS_PER_METER,
+                py / MessGame.PIXELS_PER_METER,
+                rotationDeg * MathUtils.degreesToRadians,
+                0.25f));
+            propEntity.add(new PropComponent(regionName));
+            propEntity.add(new SpriteRenderComponent(s, SpriteRenderComponent.LAYER_PROP));
+        }
     }
 
     public void setCameraTarget(Box2dSteeringEntity target) {
@@ -340,6 +467,16 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         if (rayHandler != null) {
             rayHandler.dispose();
             rayHandler = null;
+        }
+
+        if (_spriteRenderSystem != null) {
+            _spriteRenderSystem.dispose();
+            _spriteRenderSystem = null;
+        }
+
+        if (_simWorld != null) {
+            _simWorld.dispose();
+            _simWorld = null;
         }
 
         _aStarPathFinder = null;
@@ -435,57 +572,30 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         addProp("agent_inmate", 61, 41, 180f);
     }
 
-    double currentTime;
-    double accumulator;
-
-    void updatePhysics(float step) {
-        ProjectileFactory.getInstance().update(step);
-    }
-
-    void interpolateObjects(float alpha) {
-    }
-
-    void drawObjects() {
+    void drawObjects(float deltaTime) {
         _tileMapSpriteBatch.begin();
 
-        // Draw parked vehicle & role-based agent placeholders
-        for (int i = 0; i < _props.size; i++) {
-            _props.get(i).draw(_tileMapSpriteBatch);
-        }
-
-        // Draw projectiles below agents and above the ground
-        ProjectileFactory.getInstance().draw(_tileMapSpriteBatch);
-
-        Iterator itr = _agents.iterator();
-        while(itr.hasNext())
-        {
-            HumanAgent agent = (HumanAgent) itr.next();
-            agent.draw(_tileMapSpriteBatch);
-        }
+        // Render layered ECS sprites: props -> projectiles -> Enlightenment auras -> agents -> crosshairs
+        _spriteRenderSystem.renderLayer(SpriteRenderComponent.LAYER_PROP);
+        _spriteRenderSystem.renderLayer(SpriteRenderComponent.LAYER_PROJECTILE);
+        _spriteRenderSystem.renderEnlightenedAuras(deltaTime);
+        _spriteRenderSystem.renderLayer(SpriteRenderComponent.LAYER_AGENT);
+        _spriteRenderSystem.renderCrosshairs();
 
         _tileMapSpriteBatch.end();
     }
 
     public void renderMap() {
-        _cameraController.update();
-        _renderer.setView(_camera);
-        _renderer.render();
+        _cameraFollowSystem.updateCamera();
+        _tileMapRenderSystem.render();
     }
 
     public void updateAndRender(OrthographicCamera camera, Matrix4 cameraMatrix)
     {
-        double newTime = TimeUtils.millis() / 1000.0;
-        double frameTime = Math.min(newTime - currentTime, 0.25);
+        float deltaTime = Gdx.graphics.getDeltaTime();
 
-        accumulator += frameTime;
-        currentTime = newTime;
-
-        while (accumulator >= PHYSICS_STEP)
-        {
-            updatePhysics(PHYSICS_STEP);
-            this.world.step(PHYSICS_STEP, VELOCITYITERATIONS, POSITIONITERATIONS);
-            accumulator -= PHYSICS_STEP;
-        }
+        // Run Ashley simulation & input systems
+        _simWorld.update(deltaTime);
 
         for (GameObject obj : _gameObjects) {
             BoundingBox box = obj.boundingBox;
@@ -499,58 +609,16 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
                    _activeCells.remove(obj);
                }
             }
-
-            if (obj.type == GameObject.TYPE_LIGHT_POINT || obj.type == GameObject.TYPE_LIGHT_CONE) {
-                obj.setActive(_currentAmbientLight < 0.36f);
-            }
         }
 
-        double alpha = accumulator / PHYSICS_STEP;
-        interpolateObjects((float)alpha);
+        drawObjects(deltaTime);
 
-        drawObjects();
-
-        for (HumanAgent agent : _agents) {
-            agent.update(Gdx.graphics.getDeltaTime());
-        }
-
-        processDayAndTime();
-
-        float camWidthMeters = (camera.viewportWidth * camera.zoom) / MessGame.PIXELS_PER_METER;
-        float camHeightMeters = (camera.viewportHeight * camera.zoom) / MessGame.PIXELS_PER_METER;
-        float camXMeters = camera.position.x / MessGame.PIXELS_PER_METER;
-        float camYMeters = camera.position.y / MessGame.PIXELS_PER_METER;
-        rayHandler.setCombinedMatrix(cameraMatrix, camXMeters, camYMeters, camWidthMeters, camHeightMeters);
-        rayHandler.updateAndRender();
+        _lightingSystem.render(cameraMatrix);
     }
 
     public void resize(int width, int height) {
         if (rayHandler != null && width > 0 && height > 0) {
             rayHandler.useCustomViewport(0, 0, width, height);
-        }
-    }
-
-    private void processDayAndTime() {
-        float _elapsedTime = Gdx.graphics.getDeltaTime();
-        _currentElapsedTOD += _elapsedTime;
-
-        if (_currentAmbientLight < MAX_LIGHT && !_gettingDark)
-        {
-            _setAmbientLight(_currentAmbientLight + LIGHT_DELTA * _elapsedTime);
-        }
-        else if (_currentAmbientLight >= MAX_LIGHT && !_gettingDark && _currentElapsedTOD >= DAY_NIGHT_LENGTH)
-        {
-            _gettingDark = true;
-            _currentElapsedTOD = 0;
-        }
-        else if (_gettingDark && _currentAmbientLight > MIN_LIGHT)
-        {
-            _setAmbientLight(_currentAmbientLight - LIGHT_DELTA * _elapsedTime);
-        }
-        else if (_gettingDark && _currentAmbientLight <= MIN_LIGHT && _currentElapsedTOD >= DAY_NIGHT_LENGTH)
-        {
-            _gettingDark = false;
-            _currentElapsedTOD = 0;
         }
     }
 
@@ -923,6 +991,11 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
         _gameObjects.add(light);
         _placedObjects.put(tileKey(x, y), lightType);
 
+        if (_simWorld != null) {
+            Entity lightEntity = _simWorld.createEntity();
+            lightEntity.add(new LightComponent(light));
+        }
+
         if (activeCheck) {
             light.setActive(_currentAmbientLight < 0.36f);
         }
@@ -950,10 +1023,14 @@ public class MessMap extends InputAdapter implements TileBasedMap, IGamePadConsu
 
     private void _setAmbientLight(float amount)
     {
-        _currentAmbientLight = amount;
-        if (_currentAmbientLight < MIN_LIGHT) _currentAmbientLight = MIN_LIGHT;
-        else if (_currentAmbientLight > MAX_LIGHT) _currentAmbientLight = MAX_LIGHT;
-        rayHandler.setAmbientLight(_currentAmbientLight, _currentAmbientLight, _currentAmbientLight, 1f);
+        if (_simWorld != null) {
+            _simWorld.getDayNightSystem().setAmbientLight(amount);
+        } else {
+            _currentAmbientLight = amount;
+            if (rayHandler != null) {
+                rayHandler.setAmbientLight(_currentAmbientLight, _currentAmbientLight, _currentAmbientLight, 1f);
+            }
+        }
     }
 
     @Override

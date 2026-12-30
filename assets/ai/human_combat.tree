@@ -1,0 +1,23 @@
+#
+# ECS-backed Human NPC Behavior Tree (Maslow + Provocation -> Snowball Skirmish)
+# Extends the dynamicGuardSelector pattern from human.tree / human_alpha.tree
+#
+
+import isProvoked?:"com.rebelo.messgame.ai.ecs.IsProvokedCondition"
+import isHungry?:"com.rebelo.messgame.ai.ecs.IsHungryEcsCondition"
+import isThirsty?:"com.rebelo.messgame.ai.ecs.IsThirstyEcsCondition"
+import snowballSkirmish:"com.rebelo.messgame.ai.ecs.SnowballSkirmishTask"
+import satisfyNeed:"com.rebelo.messgame.ai.ecs.SatisfyNeedTask"
+import patrolIdle:"com.rebelo.messgame.ai.ecs.PatrolIdleTask"
+
+subtree name:"satisfyBiologicalNeeds"
+  dynamicGuardSelector
+    (isThirsty?) satisfyNeed
+    (isHungry?) satisfyNeed
+
+root
+  dynamicGuardSelector
+    (isProvoked?) snowballSkirmish
+    (isHungry?) $satisfyBiologicalNeeds
+    (isThirsty?) $satisfyBiologicalNeeds
+    () patrolIdle

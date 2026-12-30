@@ -112,7 +112,7 @@ public class MessGame extends Game
 
         // TODO: Optimize by caching off y loc
         _batch.begin();
-        _font.draw(_batch, "FPS: " + Gdx.graphics.getFramesPerSecond() + "  |  Mode: " + _messMap.getBuildModeName() + "  |  [1]Wood [2]Conc [3]Bars [4]Shoji [5]StLt [6]WkLt [7]Walk [8]Swalk [9]Road [F]Floor [G]GenCity [V]Val [0]Play", 14 * DENSITY, 26 * DENSITY);
+        _font.draw(_batch, "FPS: " + Gdx.graphics.getFramesPerSecond() + "  |  NPC: " + _messMap.getNpcStateLabel() + "  |  Mode: " + _messMap.getBuildModeName() + "  |  [1]Wood [2]Conc [3]Bars [4]Shoji [5]StLt [6]WkLt [7]Walk [8]Swalk [9]Road [F]Floor [G]GenCity [V]Val [0]Play", 14 * DENSITY, 26 * DENSITY);
         _batch.end();
     }
 

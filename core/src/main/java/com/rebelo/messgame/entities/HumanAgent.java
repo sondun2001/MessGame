@@ -121,6 +121,10 @@ public class HumanAgent extends Box2dSteeringEntity implements IAgent{
         _targetLocation = position;
     }
 
+    public Vector2 getTargetLocation() {
+        return _targetLocation;
+    }
+
     @Override
     public void draw(Batch batch) {
         super.draw(batch);

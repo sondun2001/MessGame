@@ -117,6 +117,14 @@ public class Projectile implements Pool.Poolable {
         return _body.getLinearVelocity();
     }
 
+    public Body getBody() {
+        return _body;
+    }
+
+    public Sprite getSprite() {
+        return _sprite;
+    }
+
     @Override
     public void reset() {
 

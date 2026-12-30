@@ -50,11 +50,30 @@ public class AIAgentController implements IAgentController, Pool.Poolable {
     private HumanAgent _humanAgent;
     private GamePadSteering<Vector2> _steering;
 
+    // Combat gating driven by Behavior Tree (calm patrol when false, snowball skirmish when true)
+    private boolean _combatEnabled = false;
+
     // Throwing state
     private boolean _isCharging;
     private float _chargeTimer;
     private float _targetChargeTime;
     private float _cooldownTimer = 0.5f;
+
+    public void setCombatEnabled(boolean enabled) {
+        if (_combatEnabled == enabled) return;
+        _combatEnabled = enabled;
+        if (!enabled && _humanAgent != null) {
+            _humanAgent.stopUsingHand(HumanAgent.Hand.RIGHT);
+            _humanAgent.turboEnabled(false);
+            _isCharging = false;
+            _rotationTarget.setZero();
+            _humanAgent.showTarget(_rotationTarget);
+        }
+    }
+
+    public boolean isCombatEnabled() {
+        return _combatEnabled;
+    }
 
     // Strafe state
     private float _strafeSign = 1f;
@@ -95,6 +114,11 @@ public class AIAgentController implements IAgentController, Pool.Poolable {
     @Override
     public void update(float delta) {
         if (_humanAgent == null || _humanAgent.getMap() == null) {
+            return;
+        }
+
+        if (!_combatEnabled) {
+            _steering.setVelocity(0f, 0f);
             return;
         }
 
